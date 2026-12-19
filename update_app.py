@@ -155,12 +155,12 @@ Return ONLY valid JSON with this exact structure (no markdown fences):
   ]
 }}
 """
-    models_to_try = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+    models_to_try = ["gemini-3.8-flash", "gemini-2.5-flash"]
     last_err = None
     for m in models_to_try:
         try:
             resp = client.models.generate_content(model=m, contents=prompt)
-            raw = resp.text.strip()
+            raw = (resp.text or "").strip()
             if raw.startswith("```"):
                 raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
             ai_summary = json.loads(raw)
@@ -170,7 +170,7 @@ Return ONLY valid JSON with this exact structure (no markdown fences):
             last_err = e
             time.sleep(2)
     if last_err:
-        ai_summary["todaysBrief"] = [f"AI summary temporarily busy ({last_err}). Data & valuations updated normally."]
+        ai_summary["todaysBrief"] = [f"AI summary unavailable: {last_err}"]
 
 # 6. Save Output
 output = {
