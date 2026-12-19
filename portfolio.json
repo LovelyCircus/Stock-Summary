@@ -16,5 +16,10 @@
     "market": "MY",
     "type": "watchlist",
     "model": "DDM"
+  },
+  {
+    "ticker": "AAPL",
+    "market": "US",
+    "type": "holding"
   }
 ]
