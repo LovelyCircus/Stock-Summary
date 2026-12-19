@@ -1,26 +1,11 @@
 {
-  "updatedAt": "2026-12-19T13:20:29.946385+00:00",
+  "updatedAt": "2026-12-19T23:40:15.666510+00:00",
   "fx": {
     "pair": "USD/MYR",
     "rate": 4.1845,
     "weeklyChangePct": 0.33
   },
   "stocks": [
-    {
-      "ticker": "SOFI",
-      "name": "SoFi Technologies, Inc.",
-      "sector": "Financial Services",
-      "market": "US",
-      "type": "holding",
-      "model": "PB_ROE",
-      "currency": "USD",
-      "price": 13.13,
-      "dailyChangePct": 4.12,
-      "bear": 6.1,
-      "base": 8.01,
-      "bull": 10.42,
-      "marginOfSafetyPct": -39.0
-    },
     {
       "ticker": "NVDA",
       "name": "NVIDIA Corporation",
@@ -68,7 +53,7 @@
     }
   ],
   "todaysBrief": [
-    "AI summary temporarily busy (404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}). Data & valuations updated normally."
+    "AI summary unavailable: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
   ],
   "lastWeekRecap": [],
   "calendar": []
