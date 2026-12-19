@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T13:06:34.947946+00:00",
+  "updatedAt": "2026-12-19T13:20:29.946385+00:00",
   "fx": {
     "pair": "USD/MYR",
     "rate": 4.1845,
@@ -9,6 +9,7 @@
     {
       "ticker": "SOFI",
       "name": "SoFi Technologies, Inc.",
+      "sector": "Financial Services",
       "market": "US",
       "type": "holding",
       "model": "PB_ROE",
@@ -23,20 +24,22 @@
     {
       "ticker": "NVDA",
       "name": "NVIDIA Corporation",
+      "sector": "Technology",
       "market": "US",
       "type": "holding",
-      "model": "DCF",
+      "model": "DDM",
       "currency": "USD",
       "price": 141.22,
       "dailyChangePct": 2.5,
-      "bear": 40.1,
-      "base": 70.61,
-      "bull": 112.14,
-      "marginOfSafetyPct": -50.0
+      "bear": 14.57,
+      "base": 26.0,
+      "bull": 52.75,
+      "marginOfSafetyPct": -81.6
     },
     {
       "ticker": "1155.KL",
       "name": "MAYBANK",
+      "sector": "Financial Services",
       "market": "MY",
       "type": "holding",
       "model": "PB_ROE",
@@ -51,6 +54,7 @@
     {
       "ticker": "5106.KL",
       "name": "AXREIT",
+      "sector": "Real Estate",
       "market": "MY",
       "type": "watchlist",
       "model": "DDM",
@@ -64,7 +68,7 @@
     }
   ],
   "todaysBrief": [
-    "Gemini summary skipped: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    "AI summary temporarily busy (404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}). Data & valuations updated normally."
   ],
   "lastWeekRecap": [],
   "calendar": []
