@@ -1,6 +1,20 @@
 [
-  { "ticker": "SOFI", "market": "US", "type": "holding", "model": "PB_ROE" },
-  { "ticker": "NVDA", "market": "US", "type": "holding", "model": "DCF" },
-  { "ticker": "1155.KL", "market": "MY", "type": "holding", "model": "PB_ROE" },
-  { "ticker": "5106.KL", "market": "MY", "type": "watchlist", "model": "DDM" }
+  {
+    "ticker": "NVDA",
+    "market": "US",
+    "type": "holding",
+    "model": "DCF"
+  },
+  {
+    "ticker": "1155.KL",
+    "market": "MY",
+    "type": "holding",
+    "model": "PB_ROE"
+  },
+  {
+    "ticker": "5106.KL",
+    "market": "MY",
+    "type": "watchlist",
+    "model": "DDM"
+  }
 ]
