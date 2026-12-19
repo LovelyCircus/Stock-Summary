@@ -77,7 +77,6 @@ for item in portfolio:
     t = yf.Ticker(ticker)
     info = t.info or {}
 
-    # Always auto-pick if not explicitly forced to "AUTO" or missing
     model = auto_pick_model(info, ticker)
 
     price = info.get("currentPrice") or info.get("regularMarketPrice") or 0.0
@@ -128,13 +127,23 @@ for item in portfolio:
         if title:
             news_bundle.append(f"[{ticker}] {title}")
 
-# 5. Gemini AI Summary with Automatic Model Fallback (Handles 503 Overload)
+# 5. Gemini AI Summary (Current 2026 Models + Interactions/Generate Fallback)
 gemini_key = os.environ.get("GEMINI_API_KEY")
 ai_summary = {
     "todaysBrief": ["Add GEMINI_API_KEY in GitHub Secrets to generate live AI summaries."],
     "lastWeekRecap": [],
     "calendar": [],
 }
+
+def extract_json(text):
+    raw = (text or "").strip()
+    if raw.startswith("```"):
+        raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+    start = raw.find("{")
+    end = raw.rfind("}")
+    if start != -1 and end != -1:
+        raw = raw[start:end + 1]
+    return json.loads(raw)
 
 if gemini_key and stocks_output:
     client = genai.Client(api_key=gemini_key)
@@ -155,15 +164,17 @@ Return ONLY valid JSON with this exact structure (no markdown fences):
   ]
 }}
 """
-    models_to_try = ["gemini-3.8-flash", "gemini-2.5-flash"]
+    models_to_try = ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.5-flash-lite"]
     last_err = None
     for m in models_to_try:
         try:
-            resp = client.models.generate_content(model=m, contents=prompt)
-            raw = (resp.text or "").strip()
-            if raw.startswith("```"):
-                raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
-            ai_summary = json.loads(raw)
+            try:
+                interaction = client.interactions.create(model=m, input=prompt)
+                text = interaction.output_text
+            except Exception:
+                resp = client.models.generate_content(model=m, contents=prompt)
+                text = resp.text
+            ai_summary = extract_json(text)
             last_err = None
             break
         except Exception as e:
