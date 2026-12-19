@@ -1,0 +1,71 @@
+{
+  "updatedAt": "2026-12-19T13:06:34.947946+00:00",
+  "fx": {
+    "pair": "USD/MYR",
+    "rate": 4.1845,
+    "weeklyChangePct": 0.33
+  },
+  "stocks": [
+    {
+      "ticker": "SOFI",
+      "name": "SoFi Technologies, Inc.",
+      "market": "US",
+      "type": "holding",
+      "model": "PB_ROE",
+      "currency": "USD",
+      "price": 13.13,
+      "dailyChangePct": 4.12,
+      "bear": 6.1,
+      "base": 8.01,
+      "bull": 10.42,
+      "marginOfSafetyPct": -39.0
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA Corporation",
+      "market": "US",
+      "type": "holding",
+      "model": "DCF",
+      "currency": "USD",
+      "price": 141.22,
+      "dailyChangePct": 2.5,
+      "bear": 40.1,
+      "base": 70.61,
+      "bull": 112.14,
+      "marginOfSafetyPct": -50.0
+    },
+    {
+      "ticker": "1155.KL",
+      "name": "MAYBANK",
+      "market": "MY",
+      "type": "holding",
+      "model": "PB_ROE",
+      "currency": "MYR",
+      "price": 9.89,
+      "dailyChangePct": -0.4,
+      "bear": 8.04,
+      "base": 10.72,
+      "bull": 13.93,
+      "marginOfSafetyPct": 8.4
+    },
+    {
+      "ticker": "5106.KL",
+      "name": "AXREIT",
+      "market": "MY",
+      "type": "watchlist",
+      "model": "DDM",
+      "currency": "MYR",
+      "price": 1.73,
+      "dailyChangePct": -1.14,
+      "bear": 1.31,
+      "base": 2.34,
+      "bull": 4.75,
+      "marginOfSafetyPct": 35.3
+    }
+  ],
+  "todaysBrief": [
+    "Gemini summary skipped: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  ],
+  "lastWeekRecap": [],
+  "calendar": []
+}
