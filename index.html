@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ledger</title>
+  <title>Portfolio Ledger</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#FAF9F6] text-[#18181B] antialiased">
@@ -56,14 +56,17 @@
 
   </main>
 
-  <!-- Add Modal -->
-  <div id="addModal" class="hidden fixed inset-0 bg-black/25 flex items-center justify-center p-4">
+  <!-- Add Modal (with Autocomplete) -->
+  <div id="addModal" class="hidden fixed inset-0 bg-black/25 flex items-center justify-center p-4 z-50">
     <div class="bg-[#FAF9F6] border border-zinc-300 w-full max-w-sm p-6 space-y-4">
       <div class="flex justify-between items-center">
         <h3 class="text-sm font-medium">Add ticker</h3>
-        <button onclick="closeModals()" class="text-xs text-zinc-500">Close</button>
+        <button onclick="closeModals()" class="text-xs text-zinc-500 hover:text-black">Close</button>
       </div>
-      <input id="tickerInput" type="text" placeholder="e.g. AAPL or 1295.KL" class="w-full px-3 py-2 text-sm bg-white border border-zinc-300" />
+      <div class="relative">
+        <input id="tickerInput" type="text" autocomplete="off" oninput="filterSuggestions()" placeholder="Type e.g. S, AAPL, Maybank…" class="w-full px-3 py-2 text-sm bg-white border border-zinc-300 focus:outline-none focus:border-zinc-900" />
+        <div id="suggestions" class="hidden mt-1 max-h-40 overflow-y-auto bg-white border border-zinc-200 divide-y divide-zinc-100 text-xs"></div>
+      </div>
       <div class="grid grid-cols-2 gap-2 text-xs">
         <select id="marketInput" class="px-2.5 py-2 bg-white border border-zinc-300">
           <option value="US">US</option>
@@ -75,30 +78,59 @@
         </select>
       </div>
       <p id="modalMsg" class="text-xs text-rose-700 hidden"></p>
-      <button onclick="submitAdd()" class="w-full py-2 text-xs bg-zinc-900 text-white">Save to portfolio.json</button>
+      <button id="addBtn" onclick="submitAdd()" class="w-full py-2 text-xs bg-zinc-900 text-white hover:bg-zinc-700">Save to portfolio.json</button>
     </div>
   </div>
 
   <!-- Sync Modal -->
-  <div id="syncModal" class="hidden fixed inset-0 bg-black/25 flex items-center justify-center p-4">
+  <div id="syncModal" class="hidden fixed inset-0 bg-black/25 flex items-center justify-center p-4 z-50">
     <div class="bg-[#FAF9F6] border border-zinc-300 w-full max-w-sm p-6 space-y-3">
       <div class="flex justify-between items-center">
         <h3 class="text-sm font-medium">GitHub write access</h3>
-        <button onclick="closeModals()" class="text-xs text-zinc-500">Close</button>
+        <button onclick="closeModals()" class="text-xs text-zinc-500 hover:text-black">Close</button>
       </div>
       <p class="text-xs text-zinc-600 leading-relaxed">
-        Static pages can only read files. Paste a fine-grained token with <strong>Contents: Read & write</strong> on this repo so Add/Remove can edit <code>portfolio.json</code>.
+        Saved only in this browser. Needs a fine-grained token with <strong>Contents: Read & write</strong> on this repo.
       </p>
       <input id="ghOwner" type="text" placeholder="Owner" class="w-full px-3 py-2 text-xs bg-white border border-zinc-300" />
       <input id="ghRepo" type="text" placeholder="Repo" class="w-full px-3 py-2 text-xs bg-white border border-zinc-300" />
       <input id="ghBranch" type="text" placeholder="Branch (default: main)" class="w-full px-3 py-2 text-xs bg-white border border-zinc-300" />
       <input id="ghToken" type="password" placeholder="Fine-grained token" class="w-full px-3 py-2 text-xs bg-white border border-zinc-300" />
-      <p id="syncMsg" class="text-xs text-zinc-600 hidden"></p>
-      <button onclick="saveSync()" class="w-full py-2 text-xs bg-zinc-900 text-white">Save locally</button>
+      <p id="syncMsg" class="text-xs text-emerald-700 hidden"></p>
+      <button onclick="saveSync()" class="w-full py-2 text-xs bg-zinc-900 text-white hover:bg-zinc-700">Save locally</button>
     </div>
   </div>
 
   <script>
+    const DIRECTORY = [
+      { t: "SOFI", n: "SoFi Technologies", m: "US" },
+      { t: "NVDA", n: "NVIDIA Corporation", m: "US" },
+      { t: "AAPL", n: "Apple Inc.", m: "US" },
+      { t: "MSFT", n: "Microsoft Corp.", m: "US" },
+      { t: "AMZN", n: "Amazon.com Inc.", m: "US" },
+      { t: "GOOGL", n: "Alphabet Inc.", m: "US" },
+      { t: "META", n: "Meta Platforms", m: "US" },
+      { t: "TSLA", n: "Tesla Inc.", m: "US" },
+      { t: "AMD", n: "Advanced Micro Devices", m: "US" },
+      { t: "SMCI", n: "Super Micro Computer", m: "US" },
+      { t: "SBUX", n: "Starbucks Corp.", m: "US" },
+      { t: "SHOP", n: "Shopify Inc.", m: "US" },
+      { t: "SPY", n: "SPDR S&P 500 ETF", m: "US" },
+      { t: "QQQ", n: "Invesco QQQ ETF", m: "US" },
+      { t: "JPM", n: "JPMorgan Chase", m: "US" },
+      { t: "KO", n: "Coca-Cola Co.", m: "US" },
+      { t: "1155.KL", n: "Maybank", m: "MY" },
+      { t: "1295.KL", n: "Public Bank", m: "MY" },
+      { t: "1023.KL", n: "CIMB Group", m: "MY" },
+      { t: "5106.KL", n: "Axis REIT", m: "MY" },
+      { t: "5227.KL", n: "IGB REIT", m: "MY" },
+      { t: "5347.KL", n: "Tenaga Nasional", m: "MY" },
+      { t: "5183.KL", n: "Petronas Chemicals", m: "MY" },
+      { t: "5296.KL", n: "MR D.I.Y.", m: "MY" },
+      { t: "4707.KL", n: "Nestle Malaysia", m: "MY" },
+      { t: "5014.KL", n: "Malaysia Airports", m: "MY" }
+    ];
+
     let stocks = [];
     let tab = 'all';
 
@@ -109,7 +141,15 @@
       addModal.classList.add('hidden');
       syncModal.classList.add('hidden');
     }
-    function openAdd() { modalMsg.classList.add('hidden'); addModal.classList.remove('hidden'); tickerInput.focus(); }
+
+    function openAdd() {
+      modalMsg.classList.add('hidden');
+      tickerInput.value = '';
+      suggestions.classList.add('hidden');
+      addModal.classList.remove('hidden');
+      tickerInput.focus();
+    }
+
     function openSync() {
       syncMsg.classList.add('hidden');
       ghOwner.value = localStorage.getItem('gh_owner') || 'LovelyCircus';
@@ -118,6 +158,7 @@
       ghToken.value = localStorage.getItem('gh_token') || '';
       syncModal.classList.remove('hidden');
     }
+
     function saveSync() {
       localStorage.setItem('gh_owner', ghOwner.value.trim());
       localStorage.setItem('gh_repo', ghRepo.value.trim());
@@ -125,6 +166,28 @@
       localStorage.setItem('gh_token', ghToken.value.trim());
       syncMsg.textContent = 'Saved in this browser.';
       syncMsg.classList.remove('hidden');
+      statusLine.textContent = 'Sync key saved locally.';
+      setTimeout(() => closeModals(), 700);
+    }
+
+    function filterSuggestions() {
+      const q = tickerInput.value.trim().toUpperCase();
+      if (!q) { suggestions.classList.add('hidden'); return; }
+      const matches = DIRECTORY.filter(d => d.t.includes(q) || d.n.toUpperCase().includes(q)).slice(0, 6);
+      if (!matches.length) { suggestions.classList.add('hidden'); return; }
+      suggestions.innerHTML = matches.map(d => `
+        <button type="button" onclick="pickSuggestion('${d.t}','${d.m}')" class="w-full text-left px-3 py-2 hover:bg-zinc-50 flex justify-between items-center">
+          <span><strong class="font-medium text-zinc-900">${d.t}</strong> <span class="text-zinc-500 ml-1">${d.n}</span></span>
+          <span class="text-[10px] text-zinc-400">${d.m}</span>
+        </button>
+      `).join('');
+      suggestions.classList.remove('hidden');
+    }
+
+    function pickSuggestion(t, m) {
+      tickerInput.value = t;
+      marketInput.value = m;
+      suggestions.classList.add('hidden');
     }
 
     function setTab(next) {
@@ -139,23 +202,42 @@
     function renderRows() {
       const list = stocks.filter(s => tab === 'all' || s.type === tab);
       rows.innerHTML = list.map(s => {
+        const price = Number(s.price || 0);
+        const bear = Number(s.bear || 0);
+        const base = Number(s.base || 0);
+        const bull = Number(s.bull || 0);
+        const minV = Math.min(bear || price, price) * 0.92;
+        const maxV = Math.max(bull || price, price) * 1.08;
+        const pct = v => Math.max(0, Math.min(100, ((v - minV) / (maxV - minV || 1)) * 100));
         const sign = s.dailyChangePct >= 0 ? '+' : '';
+        const pending = s.pending;
+
         return `
-          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex items-baseline gap-2">
-                <span class="font-medium text-sm tabular-nums">${s.ticker}</span>
-                <span class="text-xs text-zinc-400 truncate">${s.name || ''}</span>
+          <div class="py-5 space-y-2.5 ${pending ? 'opacity-60' : ''}">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-medium text-sm tabular-nums">${s.ticker}</span>
+                  <span class="text-xs text-zinc-400 truncate">${s.name || ''}</span>
+                </div>
+                <div class="text-[11px] text-zinc-500 tabular-nums mt-0.5">
+                  ${pending ? 'Pending Actions sync (~1–2 min)' : `${s.model} · Bear ${bear} · Base ${base} · Bull ${bull} · MoS ${s.marginOfSafetyPct >= 0 ? '+' : ''}${s.marginOfSafetyPct}%`}
+                </div>
               </div>
-              <div class="text-[11px] text-zinc-500 tabular-nums mt-0.5">
-                ${s.model} · Bear ${s.bear} · Base ${s.base} · Bull ${s.bull} · MoS ${s.marginOfSafetyPct >= 0 ? '+' : ''}${s.marginOfSafetyPct}%
+              <div class="flex items-center gap-4 text-sm tabular-nums shrink-0">
+                <span>${pending ? '—' : `${s.currency} ${price.toFixed(2)}`}</span>
+                <span class="text-xs ${s.dailyChangePct >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${pending ? '' : `${sign}${s.dailyChangePct}%`}</span>
+                <button onclick="removeTicker('${s.ticker}')" class="text-xs text-zinc-400 hover:text-rose-700">Remove</button>
               </div>
             </div>
-            <div class="flex items-center gap-4 text-sm tabular-nums shrink-0">
-              <span>${s.currency} ${Number(s.price).toFixed(2)}</span>
-              <span class="text-xs ${s.dailyChangePct >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${sign}${s.dailyChangePct}%</span>
-              <button onclick="removeTicker('${s.ticker}')" class="text-xs text-zinc-400 hover:text-rose-700">Remove</button>
-            </div>
+            ${!pending ? `
+              <div class="relative h-[3px] bg-zinc-200 rounded-full my-2">
+                <div class="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-rose-400" style="left:${pct(bear)}%" title="Bear: ${bear}"></div>
+                <div class="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-zinc-400" style="left:${pct(base)}%" title="Base: ${base}"></div>
+                <div class="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-emerald-500" style="left:${pct(bull)}%" title="Bull: ${bull}"></div>
+                <div class="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-zinc-900 border border-[#FAF9F6]" style="left:${pct(price)}%" title="Price: ${price}"></div>
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('') || '<p class="py-6 text-xs text-zinc-400">No items.</p>';
@@ -189,7 +271,7 @@
       }
     }
 
-    async function mutatePortfolio(fn, commitMsg, showOnModal = false) {
+    async function mutatePortfolio(fn, commitMsg, showOnModal = false, onLocalUpdate = null) {
       const owner = localStorage.getItem('gh_owner');
       const repo = localStorage.getItem('gh_repo');
       const branch = localStorage.getItem('gh_branch') || 'main';
@@ -227,6 +309,8 @@
         if (showOnModal) { modalMsg.textContent = msg; modalMsg.classList.remove('hidden'); } else alert(msg);
         return;
       }
+      if (onLocalUpdate) onLocalUpdate();
+      renderRows();
       closeModals();
       statusLine.textContent = 'Saved to portfolio.json — Actions run takes ~1–2 min.';
     }
@@ -236,14 +320,28 @@
       if (!ticker) return;
       const market = marketInput.value;
       const type = typeInput.value;
-      await mutatePortfolio(list => {
-        if (!list.some(x => x.ticker === ticker)) list.push({ ticker, market, type });
-        return list;
-      }, `Add ${ticker}`, true);
+      await mutatePortfolio(
+        list => {
+          if (!list.some(x => x.ticker === ticker)) list.push({ ticker, market, type });
+          return list;
+        },
+        `Add ${ticker}`,
+        true,
+        () => {
+          if (!stocks.some(x => x.ticker === ticker)) {
+            stocks.push({ ticker, name: 'Fetching…', market, type, currency: market === 'MY' ? 'MYR' : 'USD', price: 0, dailyChangePct: 0, pending: true });
+          }
+        }
+      );
     }
 
     async function removeTicker(ticker) {
-      await mutatePortfolio(list => list.filter(x => x.ticker !== ticker), `Remove ${ticker}`, false);
+      await mutatePortfolio(
+        list => list.filter(x => x.ticker !== ticker),
+        `Remove ${ticker}`,
+        false,
+        () => { stocks = stocks.filter(x => x.ticker !== ticker); }
+      );
     }
 
     loadData();
