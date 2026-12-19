@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyStockBrief — US & Bursa Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <div class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-white">MyStockBrief</h1>
+        <p id="lastUpdated" class="text-xs text-slate-400 mt-1">Loading live data...</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="fxBadge" class="px-3 py-1.5 rounded-full bg-slate-800 text-slate-200 font-medium">USD/MYR: —</span>
+        <span id="myStatus" class="px-3 py-1.5 rounded-full bg-slate-800 text-slate-300">MY: —</span>
+        <span id="usStatus" class="px-3 py-1.5 rounded-full bg-slate-800 text-slate-300">US: —</span>
+        <button onclick="openModal('settingsModal')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">GitHub Sync</button>
+        <button onclick="openModal('addModal')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">+ Add Stock</button>
+      </div>
+    </header>
+
+    <!-- Today's Brief -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-400 mb-3">Today's AI Brief</h2>
+      <ul id="todaysBrief" class="space-y-2 text-sm text-slate-200 list-disc list-inside">
+        <li>Waiting for data.json...</li>
+      </ul>
+    </section>
+
+    <!-- Valuation Table -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-sky-400">Portfolio & Watchlist — Bear / Base / Bull</h2>
+        <div class="flex gap-2 text-xs">
+          <button onclick="setFilter('all')" id="f-all" class="px-2.5 py-1 rounded bg-sky-600 text-white">All</button>
+          <button onclick="setFilter('holding')" id="f-holding" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300">Holdings</button>
+          <button onclick="setFilter('watchlist')" id="f-watchlist" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300">Watchlist</button>
+        </div>
+      </div>
+      <div id="stocksGrid" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Last Week Recap & Catalyst Calendar -->
+    <div class="grid md:grid-cols-2 gap-6">
+      <section class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-amber-400 mb-3">Last Week's Recap</h2>
+        <div id="recapList" class="space-y-3 text-sm text-slate-300"></div>
+      </section>
+      <section class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-purple-400 mb-3">Catalyst & Macro Calendar (30 Days)</h2>
+        <div id="calendarList" class="space-y-3 text-sm"></div>
+      </section>
+    </div>
+
+  </div>
+
+  <!-- Add Stock Modal -->
+  <div id="addModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl p-5 w-full max-w-md space-y-4">
+      <h3 class="text-lg font-bold">Add Stock to GitHub</h3>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-slate-400 mb-1">Ticker (use .KL for Bursa, e.g., 1155.KL or AAPL)</label>
+          <input id="inTicker" type="text" placeholder="SOFI" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white uppercase" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-400 mb-1">Market</label>
+            <select id="inMarket" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
+              <option value="US">US</option>
+              <option value="MY">Malaysia (.KL)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Type</label>
+            <select id="inType" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
+              <option value="holding">Holding</option>
+              <option value="watchlist">Watchlist</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Valuation Model</label>
+          <select id="inModel" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white">
+            <option value="DCF">DCF (Tech / Growth / Consumer)</option>
+            <option value="PB_ROE">P/B + ROE (Banks / Fintech)</option>
+            <option value="DDM">DDM (REITs / Dividends / Utilities)</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('addModal')" class="px-4 py-2 rounded-lg bg-slate-800 text-sm">Cancel</button>
+        <button onclick="saveNewStock()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold">Save & Sync</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl p-5 w-full max-w-md space-y-4">
+      <h3 class="text-lg font-bold">Connect GitHub Sync</h3>
+      <p class="text-xs text-slate-400">Saved only in this browser. Needed only if you want to add/remove stocks straight from this page.</p>
+      <div class="space-y-3 text-sm">
+        <input id="ghOwner" type="text" placeholder="GitHub Username" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white" />
+        <input id="ghRepo" type="text" placeholder="Repository Name (e.g. my-stock-brief)" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white" />
+        <input id="ghToken" type="password" placeholder="Fine-Grained Personal Access Token" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-white" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('settingsModal')" class="px-4 py-2 rounded-lg bg-slate-800 text-sm">Close</button>
+        <button onclick="saveSettings()" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-sm font-semibold">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allStocks = [];
+    let currentFilter = 'all';
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      if (id === 'settingsModal') {
+        document.getElementById('ghOwner').value = localStorage.getItem('gh_owner') || '';
+        document.getElementById('ghRepo').value = localStorage.getItem('gh_repo') || '';
+        document.getElementById('ghToken').value = localStorage.getItem('gh_token') || '';
+      }
+    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function saveSettings() {
+      localStorage.setItem('gh_owner', document.getElementById('ghOwner').value.trim());
+      localStorage.setItem('gh_repo', document.getElementById('ghRepo').value.trim());
+      localStorage.setItem('gh_token', document.getElementById('ghToken').value.trim());
+      closeModal('settingsModal');
+      alert('GitHub settings saved in this browser.');
+    }
+
+    function updateMarketBadges() {
+      const now = new Date();
+      const myHour = parseInt(now.toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', hour12: false }));
+      const myDay = now.toLocaleString('en-US', { timeZone: 'Asia/Kuala_Lumpur', weekday: 'short' });
+      const myOpen = !['Sat', 'Sun'].includes(myDay) && myHour >= 9 && myHour < 17;
+      document.getElementById('myStatus').textContent = `Bursa: ${myOpen ? 'Open' : 'Closed'}`;
+
+      const usHour = parseInt(now.toLocaleString('en-US', { timeZone: 'America/New_York', hour: '2-digit', hour12: false }));
+      const usMin = parseInt(now.toLocaleString('en-US', { timeZone: 'America/New_York', minute: '2-digit' }));
+      const usDay = now.toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short' });
+      const usDec = usHour + usMin / 60;
+      const usOpen = !['Sat', 'Sun'].includes(usDay) && usDec >= 9.5 && usDec < 16;
+      document.getElementById('usStatus').textContent = `US: ${usOpen ? 'Open' : 'Closed'}`;
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      ['all', 'holding', 'watchlist'].forEach(k => {
+        document.getElementById('f-' + k).className = k === f
+          ? 'px-2.5 py-1 rounded bg-sky-600 text-white'
+          : 'px-2.5 py-1 rounded bg-slate-800 text-slate-300';
+      });
+      renderStocks();
+    }
+
+    function renderStocks() {
+      const grid = document.getElementById('stocksGrid');
+      const filtered = allStocks.filter(s => currentFilter === 'all' || s.type === currentFilter);
+      if (!filtered.length) {
+        grid.innerHTML = '<p class="text-sm text-slate-400">No stocks yet. Click + Add Stock or run GitHub Actions.</p>';
+        return;
+      }
+      grid.innerHTML = filtered.map(s => {
+        const minV = Math.min(s.bear || s.price, s.price) * 0.92;
+        const maxV = Math.max(s.bull || s.price, s.price) * 1.08;
+        const pct = v => Math.max(0, Math.min(100, ((v - minV) / (maxV - minV || 1)) * 100));
+        const chgColor = s.dailyChangePct >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        const mosColor = s.marginOfSafetyPct >= 10 ? 'text-emerald-400' : s.marginOfSafetyPct <= -10 ? 'text-rose-400' : 'text-amber-300';
+        return `
+          <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-base">${s.ticker}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${s.model}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded ${s.type === 'holding' ? 'bg-emerald-900/50 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${s.type}</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">${s.name}</p>
+              </div>
+              <div class="text-right">
+                <div class="font-bold">${s.currency} ${s.price.toFixed(2)}</div>
+                <div class="text-xs ${chgColor}">${s.dailyChangePct >= 0 ? '+' : ''}${s.dailyChangePct}%</div>
+              </div>
+            </div>
+            <div>
+              <div class="relative h-2 rounded-full bg-slate-800 my-3">
+                <div class="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-rose-500" style="left:${pct(s.bear)}%" title="Bear"></div>
+                <div class="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-sky-400" style="left:${pct(s.base)}%" title="Base"></div>
+                <div class="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-emerald-500" style="left:${pct(s.bull)}%" title="Bull"></div>
+                <div class="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-white border-2 border-slate-950" style="left:${pct(s.price)}%" title="Price"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>Bear: <b class="text-rose-400">${s.bear}</b></span>
+                <span>Base: <b class="text-sky-400">${s.base}</b></span>
+                <span>Bull: <b class="text-emerald-400">${s.bull}</b></span>
+              </div>
+            </div>
+            <div class="flex justify-between items-center pt-1 text-xs">
+              <span class="${mosColor}">Margin of Safety: ${s.marginOfSafetyPct >= 0 ? '+' : ''}${s.marginOfSafetyPct}%</span>
+              <button onclick="removeStock('${s.ticker}')" class="text-slate-500 hover:text-rose-400">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now());
+        if (!res.ok) throw new Error('data.json not generated yet');
+        const data = await res.json();
+        document.getElementById('lastUpdated').textContent = 'Last updated: ' + new Date(data.updatedAt).toLocaleString();
+        document.getElementById('fxBadge').textContent = `USD/MYR: ${data.fx.rate} (${data.fx.weeklyChangePct >= 0 ? '+' : ''}${data.fx.weeklyChangePct}% 5d)`;
+
+        allStocks = data.stocks || [];
+        renderStocks();
+
+        document.getElementById('todaysBrief').innerHTML = (data.todaysBrief || []).map(b => `<li>${b}</li>`).join('') || '<li>No updates today.</li>';
+        document.getElementById('recapList').innerHTML = (data.lastWeekRecap || []).map(r => `
+          <div class="border-b border-slate-800 pb-2 last:border-0">
+            <span class="font-semibold text-white">${r.ticker}</span>
+            <p class="text-xs text-slate-300 mt-0.5">${r.summary}</p>
+          </div>
+        `).join('') || '<p class="text-xs text-slate-500">No weekly recap yet.</p>';
+        document.getElementById('calendarList').innerHTML = (data.calendar || []).map(c => `
+          <div class="flex justify-between gap-3 border-b border-slate-800 pb-2 last:border-0">
+            <div>
+              <div class="text-xs text-slate-400">${c.date} • <span class="text-white font-semibold">${c.ticker}</span></div>
+              <div class="text-slate-200">${c.event}</div>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 h-fit rounded ${c.impact === 'High' ? 'bg-rose-900/60 text-rose-300' : 'bg-slate-800 text-slate-300'}">${c.impact || 'Med'}</span>
+          </div>
+        `).join('') || '<p class="text-xs text-slate-500">No upcoming events parsed yet.</p>';
+      } catch (e) {
+        document.getElementById('lastUpdated').textContent = 'Run GitHub Actions once to generate data.json';
+        document.getElementById('stocksGrid').innerHTML = '<p class="text-sm text-slate-400">Waiting for first live data.json update from GitHub Actions.</p>';
+      }
+    }
+
+    async function updateGitHubPortfolio(mutator, msg) {
+      const owner = localStorage.getItem('gh_owner');
+      const repo = localStorage.getItem('gh_repo');
+      const token = localStorage.getItem('gh_token');
+      if (!owner || !repo || !token) {
+        openModal('settingsModal');
+        return;
+      }
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/portfolio.json`;
+      const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
+      const getRes = await fetch(url, { headers });
+      const fileData = await getRes.json();
+      const list = JSON.parse(atob(fileData.content));
+      const updated = mutator(list);
+      await fetch(url, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({ message: msg, content: btoa(JSON.stringify(updated, null, 2)), sha: fileData.sha })
+      });
+      alert('Saved to GitHub! GitHub Actions is now refreshing data.json (~1–2 mins).');
+    }
+
+    async function saveNewStock() {
+      const ticker = document.getElementById('inTicker').value.trim().toUpperCase();
+      if (!ticker) return;
+      const market = document.getElementById('inMarket').value;
+      const type = document.getElementById('inType').value;
+      const model = document.getElementById('inModel').value;
+      await updateGitHubPortfolio(list => {
+        if (!list.some(s => s.ticker === ticker)) list.push({ ticker, market, type, model });
+        return list;
+      }, `Add ${ticker}`);
+      closeModal('addModal');
+    }
+
+    async function removeStock(ticker) {
+      if (!confirm(`Remove ${ticker}?`)) return;
+      await updateGitHubPortfolio(list => list.filter(s => s.ticker !== ticker), `Remove ${ticker}`);
+    }
+
+    updateMarketBadges();
+    loadData();
+  </script>
+</body>
+</html>
