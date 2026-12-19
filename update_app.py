@@ -1,5 +1,6 @@
 import json
 import os
+import time
 from datetime import datetime, timezone
 import yfinance as yf
 from google import genai
@@ -14,9 +15,23 @@ try:
     fx_prev = float(fx_hist["Close"].iloc[0])
     fx_chg_pct = round(((usd_myr - fx_prev) / fx_prev) * 100, 2)
 except Exception:
-    usd_myr, fx_chg_pct = 4.45, 0.0
+    usd_myr, fx_chg_pct = 4.20, 0.0
 
-# 2. Valuation Formulas
+# 2. Automatic Valuation Model Selector
+def auto_pick_model(info, ticker):
+    sector = (info.get("sector") or "").lower()
+    industry = (info.get("industry") or "").lower()
+    div_yield = info.get("dividendYield") or 0
+
+    if "reit" in industry or "real estate" in sector:
+        return "DDM"
+    if "bank" in industry or "credit" in industry or "financial" in sector:
+        return "PB_ROE"
+    if "utility" in sector or "utilities" in sector or div_yield > 0.045:
+        return "DDM"
+    return "DCF"
+
+# 3. Valuation Formulas
 def calc_dcf(fcf_per_share, bear_g=0.06, base_g=0.14, bull_g=0.22):
     def dcf_val(g, r, term_g=0.025):
         if fcf_per_share <= 0:
@@ -50,18 +65,20 @@ def calc_ddm(annual_div):
         "bull": round((annual_div * 1.055) / (0.075 - 0.055), 2),
     }
 
-# 3. Fetch Stocks & Headlines
+# 4. Fetch Stocks & Headlines
 stocks_output = []
 news_bundle = []
 
 for item in portfolio:
     ticker = item["ticker"].strip().upper()
-    model = item.get("model", "DCF")
     market = item.get("market", "MY" if ticker.endswith(".KL") else "US")
     stock_type = item.get("type", "watchlist")
 
     t = yf.Ticker(ticker)
     info = t.info or {}
+
+    # Always auto-pick if not explicitly forced to "AUTO" or missing
+    model = auto_pick_model(info, ticker)
 
     price = info.get("currentPrice") or info.get("regularMarketPrice") or 0.0
     prev_close = info.get("previousClose") or price
@@ -78,10 +95,8 @@ for item in portfolio:
         vals = calc_dcf(fcf_per_share)
     elif model == "PB_ROE":
         vals = calc_pb_roe(book_value, roe)
-    elif model == "DDM":
-        vals = calc_ddm(annual_div)
     else:
-        vals = {"bear": 0.0, "base": 0.0, "bull": 0.0}
+        vals = calc_ddm(annual_div)
 
     if vals["base"] == 0 and info.get("targetMeanPrice"):
         vals = {
@@ -95,6 +110,7 @@ for item in portfolio:
     stocks_output.append({
         "ticker": ticker,
         "name": info.get("shortName", ticker),
+        "sector": info.get("sector", ""),
         "market": market,
         "type": stock_type,
         "model": model,
@@ -112,7 +128,7 @@ for item in portfolio:
         if title:
             news_bundle.append(f"[{ticker}] {title}")
 
-# 4. Gemini AI Summaries & Catalyst Calendar
+# 5. Gemini AI Summary with Automatic Model Fallback (Handles 503 Overload)
 gemini_key = os.environ.get("GEMINI_API_KEY")
 ai_summary = {
     "todaysBrief": ["Add GEMINI_API_KEY in GitHub Secrets to generate live AI summaries."],
@@ -139,19 +155,24 @@ Return ONLY valid JSON with this exact structure (no markdown fences):
   ]
 }}
 """
-    try:
-        resp = client.models.generate_content(
-            model="gemini-3.8-flash",
-            contents=prompt,
-        )
-        raw = resp.text.strip()
-        if raw.startswith("```"):
-            raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
-        ai_summary = json.loads(raw)
-    except Exception as e:
-        ai_summary["todaysBrief"] = [f"Gemini summary skipped: {e}"]
+    models_to_try = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+    last_err = None
+    for m in models_to_try:
+        try:
+            resp = client.models.generate_content(model=m, contents=prompt)
+            raw = resp.text.strip()
+            if raw.startswith("```"):
+                raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+            ai_summary = json.loads(raw)
+            last_err = None
+            break
+        except Exception as e:
+            last_err = e
+            time.sleep(2)
+    if last_err:
+        ai_summary["todaysBrief"] = [f"AI summary temporarily busy ({last_err}). Data & valuations updated normally."]
 
-# 5. Save Output
+# 6. Save Output
 output = {
     "updatedAt": datetime.now(timezone.utc).isoformat(),
     "fx": {"pair": "USD/MYR", "rate": usd_myr, "weeklyChangePct": fx_chg_pct},
