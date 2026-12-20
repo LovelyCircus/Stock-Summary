@@ -16,7 +16,9 @@
       </div>
       <div class="flex items-center gap-4 text-xs text-zinc-600">
         <span id="fxText" class="tabular-nums">USD/MYR —</span>
-        <button id="refreshBtn" onclick="loadData(true)" class="underline underline-offset-4 hover:text-black">Refresh</button>
+        <button id="refreshBtn" onclick="refreshAll()" class="px-3 py-1 rounded border border-zinc-900 text-zinc-900 hover:bg-zinc-900 hover:text-white">
+          Refresh <span id="stagedCount" class="tabular-nums"></span>
+        </button>
         <button onclick="openAdd()" class="px-3 py-1 rounded bg-zinc-900 text-white hover:bg-zinc-700">Add</button>
       </div>
     </header>
@@ -53,7 +55,7 @@
   <div id="addModal" class="hidden fixed inset-0 bg-black/25 flex items-center justify-center p-4 z-50">
     <div class="bg-[#FAF9F6] border border-zinc-300 w-full max-w-sm p-6 space-y-4">
       <div class="flex justify-between items-center">
-        <h3 class="text-sm font-medium">Add ticker (local only)</h3>
+        <h3 class="text-sm font-medium">Stage ticker (applies on Refresh)</h3>
         <button onclick="addModal.classList.add('hidden')" class="text-xs text-zinc-500 hover:text-black">Close</button>
       </div>
       <div class="relative">
@@ -70,7 +72,7 @@
           <option value="watchlist">Watchlist</option>
         </select>
       </div>
-      <button onclick="submitAdd()" class="w-full py-2 text-xs bg-zinc-900 text-white hover:bg-zinc-700">Add to view</button>
+      <button onclick="stageAdd()" class="w-full py-2 text-xs bg-zinc-900 text-white hover:bg-zinc-700">Stage change</button>
     </div>
   </div>
 
@@ -87,42 +89,22 @@
       { t: "5347.KL", n: "Tenaga Nasional", m: "MY" }
     ];
 
-    const OVERRIDES_KEY = "ledger_overrides_v1";
-    let baseStocks = [];
-    let stocks = [];
+    const STAGE_KEY = "ledger_staged_v1";
+    let serverStocks = [];
+    let activeStocks = [];
     let tab = "all";
 
-    function getOverrides() {
-      try { return JSON.parse(localStorage.getItem(OVERRIDES_KEY) || '{"added":[],"removed":[]}'); }
-      catch { return { added: [], removed: [] }; }
+    function loadStage() {
+      try { return JSON.parse(localStorage.getItem(STAGE_KEY) || '{"ops":[]}'); }
+      catch { return { ops: [] }; }
     }
-    function saveOverrides(o) { localStorage.setItem(OVERRIDES_KEY, JSON.stringify(o)); }
-
-    function applyOverrides() {
-      const o = getOverrides();
-      const map = new Map();
-      for (const s of baseStocks) {
-        if (!o.removed.includes(s.ticker)) map.set(s.ticker, { ...s });
-      }
-      for (const a of o.added) {
-        if (!map.has(a.ticker) && !o.removed.includes(a.ticker)) {
-          map.set(a.ticker, {
-            ticker: a.ticker,
-            name: "Local view only (not in GitHub data.json)",
-            market: a.market,
-            type: a.type,
-            model: "—",
-            currency: a.market === "MY" ? "MYR" : "USD",
-            price: 0,
-            dailyChangePct: 0,
-            bear: 0, base: 0, bull: 0,
-            marginOfSafetyPct: 0,
-            localOnly: true
-          });
-        }
-      }
-      stocks = Array.from(map.values());
-      renderRows();
+    function saveStage(s) {
+      localStorage.setItem(STAGE_KEY, JSON.stringify(s));
+      updateStagedBadge();
+    }
+    function updateStagedBadge() {
+      const n = loadStage().ops.length;
+      stagedCount.textContent = n ? `(${n} staged)` : "";
     }
 
     function openAdd() {
@@ -131,7 +113,6 @@
       addModal.classList.remove("hidden");
       tickerInput.focus();
     }
-
     function filterSuggestions() {
       const q = tickerInput.value.trim().toUpperCase();
       if (!q) { suggestions.classList.add("hidden"); return; }
@@ -145,34 +126,82 @@
       `).join("");
       suggestions.classList.remove("hidden");
     }
-
     function pickSuggestion(t, m) {
       tickerInput.value = t;
       marketInput.value = m;
       suggestions.classList.add("hidden");
     }
 
-    function submitAdd() {
+    function stageAdd() {
       const ticker = tickerInput.value.trim().toUpperCase();
       if (!ticker) return;
-      const o = getOverrides();
-      o.removed = o.removed.filter(x => x !== ticker);
-      if (!o.added.some(x => x.ticker === ticker)) {
-        o.added.push({ ticker, market: marketInput.value, type: typeInput.value });
-      }
-      saveOverrides(o);
-      applyOverrides();
+      const stage = loadStage();
+      stage.ops.push({ op: "add", ticker, market: marketInput.value, type: typeInput.value });
+      saveStage(stage);
       addModal.classList.add("hidden");
-      statusLine.textContent = `Added ${ticker} locally (won't auto-fetch prices until in portfolio.json).`;
+      statusLine.textContent = `Staged +${ticker}. Click Refresh to register.`;
     }
 
-    function removeTicker(ticker) {
-      const o = getOverrides();
-      o.added = o.added.filter(x => x.ticker !== ticker);
-      if (!o.removed.includes(ticker)) o.removed.push(ticker);
-      saveOverrides(o);
-      applyOverrides();
-      statusLine.textContent = `Hid ${ticker} locally.`;
+    function stageRemove(ticker) {
+      const stage = loadStage();
+      stage.ops.push({ op: "remove", ticker });
+      saveStage(stage);
+      statusLine.textContent = `Staged -${ticker}. Click Refresh to register.`;
+    }
+
+    function buildPortfolioFromOps(baseList, ops) {
+      const map = new Map();
+      for (const s of baseList) {
+        map.set(s.ticker, { ticker: s.ticker, market: s.market, type: s.type });
+      }
+      for (const item of ops) {
+        if (item.op === "add") {
+          map.set(item.ticker, { ticker: item.ticker, market: item.market, type: item.type });
+        } else if (item.op === "remove") {
+          map.delete(item.ticker);
+        }
+      }
+      return Array.from(map.values());
+    }
+
+    async function refreshAll() {
+      refreshBtn.disabled = true;
+      try {
+        const res = await fetch("./data.json?cb=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const d = await res.json();
+        serverStocks = d.stocks || [];
+        fxText.textContent = `USD/MYR ${d.fx?.rate ?? "—"}`;
+
+        const stage = loadStage();
+        if (stage.ops.length > 0) {
+          const nextPortfolio = buildPortfolioFromOps(serverStocks, stage.ops);
+          const jsonText = JSON.stringify(nextPortfolio, null, 2);
+          try { await navigator.clipboard.writeText(jsonText); } catch {}
+          saveStage({ ops: [] });
+          statusLine.textContent = `Registered ${stage.ops.length} change(s) locally & copied portfolio.json. Paste into GitHub if you want Actions to fetch prices/AI.`;
+        } else {
+          statusLine.textContent = `Updated ${new Date(d.updatedAt).toLocaleString()} · checked just now`;
+        }
+
+        activeStocks = serverStocks;
+        renderRows();
+
+        todayList.innerHTML = (d.todaysBrief || []).map(x => `<li>${x}</li>`).join("") || '<li class="text-zinc-400">None.</li>';
+        weekList.innerHTML = (d.lastWeekRecap || []).map(x => `
+          <div class="py-2.5"><span class="font-medium text-xs">${x.ticker}</span> <span class="text-zinc-600 text-xs">${x.summary}</span></div>
+        `).join("") || '<p class="py-3 text-xs text-zinc-400">None.</p>';
+        calList.innerHTML = (d.calendar || []).map(x => `
+          <div class="py-2.5 flex justify-between gap-4 text-xs">
+            <span><span class="text-zinc-400 tabular-nums mr-2">${x.date}</span><strong class="font-medium">${x.ticker}</strong> ${x.event}</span>
+            <span class="text-zinc-400 shrink-0">${x.impact || ""}</span>
+          </div>
+        `).join("") || '<p class="py-3 text-xs text-zinc-400">None.</p>';
+      } catch (err) {
+        statusLine.textContent = "Refresh failed (" + err.message + ")";
+      } finally {
+        refreshBtn.disabled = false;
+      }
     }
 
     function setTab(next) {
@@ -185,7 +214,7 @@
     }
 
     function renderRows() {
-      const list = stocks.filter(s => tab === "all" || s.type === tab);
+      const list = activeStocks.filter(s => tab === "all" || s.type === tab);
       rows.innerHTML = list.map(s => {
         const price = Number(s.price || 0);
         const bear = Number(s.bear || 0);
@@ -204,57 +233,28 @@
                   <span class="text-xs text-zinc-400 truncate">${s.name || ""}</span>
                 </div>
                 <div class="text-[11px] text-zinc-500 tabular-nums mt-0.5">
-                  ${s.localOnly ? "Local only" : `${s.model} · Bear ${bear} · Base ${base} · Bull ${bull} · MoS ${sign}${s.marginOfSafetyPct}%`}
+                  ${s.model} · Bear ${bear} · Base ${base} · Bull ${bull} · MoS ${sign}${s.marginOfSafetyPct}%
                 </div>
               </div>
               <div class="flex items-center gap-4 text-sm tabular-nums shrink-0">
-                <span>${s.localOnly ? "—" : `${s.currency} ${price.toFixed(2)}`}</span>
-                <span class="text-xs ${s.dailyChangePct >= 0 ? "text-emerald-700" : "text-rose-700"}">${s.localOnly ? "" : `${sign}${s.dailyChangePct}%`}</span>
-                <button onclick="removeTicker('${s.ticker}')" class="text-xs text-zinc-400 hover:text-rose-700">Remove</button>
+                <span>${s.currency} ${price.toFixed(2)}</span>
+                <span class="text-xs ${s.dailyChangePct >= 0 ? "text-emerald-700" : "text-rose-700"}">${sign}${s.dailyChangePct}%</span>
+                <button onclick="stageRemove('${s.ticker}')" class="text-xs text-zinc-400 hover:text-rose-700">Remove</button>
               </div>
             </div>
-            ${!s.localOnly ? `
-              <div class="relative h-[3px] bg-zinc-200 rounded-full my-2">
-                <div class="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-rose-400" style="left:${pct(bear)}%"></div>
-                <div class="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-zinc-400" style="left:${pct(base)}%"></div>
-                <div class="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-emerald-500" style="left:${pct(bull)}%"></div>
-                <div class="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-zinc-900 border border-[#FAF9F6]" style="left:${pct(price)}%"></div>
-              </div>
-            ` : ""}
+            <div class="relative h-[3px] bg-zinc-200 rounded-full my-2">
+              <div class="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-rose-400" style="left:${pct(bear)}%"></div>
+              <div class="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-zinc-400" style="left:${pct(base)}%"></div>
+              <div class="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-emerald-500" style="left:${pct(bull)}%"></div>
+              <div class="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-zinc-900 border border-[#FAF9F6]" style="left:${pct(price)}%"></div>
+            </div>
           </div>
         `;
       }).join("") || '<p class="py-6 text-xs text-zinc-400">No items.</p>';
     }
 
-    async function loadData(manual = false) {
-      refreshBtn.textContent = "Refreshing…";
-      try {
-        const res = await fetch("./data.json?cb=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const d = await res.json();
-        baseStocks = d.stocks || [];
-        fxText.textContent = `USD/MYR ${d.fx?.rate ?? "—"}`;
-        statusLine.textContent = `Updated ${new Date(d.updatedAt).toLocaleString()}${manual ? " · checked just now" : ""}`;
-        applyOverrides();
-
-        todayList.innerHTML = (d.todaysBrief || []).map(x => `<li>${x}</li>`).join("") || '<li class="text-zinc-400">None.</li>';
-        weekList.innerHTML = (d.lastWeekRecap || []).map(x => `
-          <div class="py-2.5"><span class="font-medium text-xs">${x.ticker}</span> <span class="text-zinc-600 text-xs">${x.summary}</span></div>
-        `).join("") || '<p class="py-3 text-xs text-zinc-400">None.</p>';
-        calList.innerHTML = (d.calendar || []).map(x => `
-          <div class="py-2.5 flex justify-between gap-4 text-xs">
-            <span><span class="text-zinc-400 tabular-nums mr-2">${x.date}</span><strong class="font-medium">${x.ticker}</strong> ${x.event}</span>
-            <span class="text-zinc-400 shrink-0">${x.impact || ""}</span>
-          </div>
-        `).join("") || '<p class="py-3 text-xs text-zinc-400">None.</p>';
-      } catch (err) {
-        statusLine.textContent = "Failed to load data.json (" + err.message + ")";
-      } finally {
-        refreshBtn.textContent = "Refresh";
-      }
-    }
-
-    loadData();
+    updateStagedBadge();
+    refreshAll();
   </script>
 </body>
 </html>
