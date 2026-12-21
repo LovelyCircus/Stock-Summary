@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-21T01:59:50.112231+00:00",
+  "updatedAt": "2026-12-21T13:54:25.074164+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.193,
-    "weeklyChangePct": 0.55
+    "rate": 4.184,
+    "weeklyChangePct": 0.33
   },
   "stocks": [
     {
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 9.87,
-      "dailyChangePct": -0.2,
+      "price": 9.85,
+      "dailyChangePct": -0.4,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 8.6
+      "marginOfSafetyPct": 8.8
     },
     {
       "ticker": "5106.KL",
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.73,
-      "dailyChangePct": 0.0,
+      "price": 1.72,
+      "dailyChangePct": -0.58,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 35.3
+      "marginOfSafetyPct": 36.0
     },
     {
       "ticker": "AAPL",
@@ -68,40 +68,34 @@
     }
   ],
   "todaysBrief": [
-    "The US Senate passed new chip export control legislation affecting semiconductor leaders like Nvidia, forwarding the regulatory package to the House.",
-    "Maybank is actively reviewing its credit and client portfolio exposure following the escalation of US semiconductor restrictions.",
-    "Analysts project AI could expand to account for 15% to 20% of Apple's high-margin Services revenue as hardware and ecosystem integration ramps up.",
-    "Maybank missed its latest quarterly earnings estimates on weaker-than-expected top-line revenue while maintaining a cautious stance on deploying customer-facing agentic AI."
+    "Nvidia surged by $700 billion over six trading sessions amid historic market cap swings, even as RBC warned of an AI infrastructure spending bubble risk by 2027 alongside fresh US export control scrutiny.",
+    "Maybank (1155.KL) is reviewing credit and market exposure following tighter US chip curbs after posting softer-than-expected revenue and earnings.",
+    "Apple faces headline pressure as claims open for a $250 million iPhone 16 settlement, though long-term sentiment remains supported by institutional tech positioning for 2027.",
+    "Axis REIT (5106.KL) continues to see strong institutional demand with funds holding 65% of shares, driven by stable EPS growth."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Nvidia experienced increased volatility as the market weighed renewed geopolitical export curbs passed by the Senate against hopes for a late-December Santa Claus rally."
+      "summary": "Nvidia posted extraordinary gains, adding roughly $700 billion in market value over six days as mega-cap momentum overwhelmed macro bubble warnings."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Maybank faced downward pressure following softer-than-expected quarterly revenue and earnings alongside risks tied to US chip policy exposure."
+      "summary": "Maybank traded defensively following an earnings and revenue miss, combined with caution surrounding tech sector exposure and US chip restrictions."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT held firm on defensive positioning, buoyed by consistent EPS growth and strong institutional ownership of 65%."
+      "summary": "Axis REIT held firm with stable trading, bolstered by solid EPS fundamentals and an institutional ownership base exceeding 65%."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple traded constructively as optimism built around long-term AI monetization within Services and key memory supply chain agreements."
+      "summary": "Apple tracked broader tech strength amid an AI-led recovery, shrugging off legal headlines regarding its $250 million iPhone 16 settlement."
     }
   ],
   "calendar": [
     {
-      "date": "2026-12-23",
-      "ticker": "NVDA",
-      "event": "US House review of Senate chip export control legislation",
-      "impact": "High"
-    },
-    {
       "date": "2027-01-13",
       "ticker": "MACRO",
-      "event": "US Consumer Price Index (CPI) release",
+      "event": "US Consumer Price Index (CPI) Report",
       "impact": "High"
     },
     {
@@ -113,14 +107,14 @@
     {
       "date": "2027-01-28",
       "ticker": "AAPL",
-      "event": "Q1 FY2027 Earnings Release",
+      "event": "Q1 FY2027 Earnings Release (Tentative)",
       "impact": "High"
     },
     {
       "date": "2027-02-18",
-      "ticker": "1155.KL",
-      "event": "Q4 FY2026 Earnings & Dividend Announcement",
-      "impact": "Medium"
+      "ticker": "NVDA",
+      "event": "Q4 FY2027 Earnings Release (Tentative)",
+      "impact": "High"
     }
   ]
 }
