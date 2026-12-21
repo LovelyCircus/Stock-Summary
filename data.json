@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-19T23:51:55.178706+00:00",
+  "updatedAt": "2026-12-21T01:59:50.112231+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.1845,
-    "weeklyChangePct": 0.33
+    "rate": 4.193,
+    "weeklyChangePct": 0.55
   },
   "stocks": [
     {
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 9.89,
-      "dailyChangePct": -0.4,
+      "price": 9.87,
+      "dailyChangePct": -0.2,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 8.4
+      "marginOfSafetyPct": 8.6
     },
     {
       "ticker": "5106.KL",
@@ -45,7 +45,7 @@
       "model": "DDM",
       "currency": "MYR",
       "price": 1.73,
-      "dailyChangePct": -1.14,
+      "dailyChangePct": 0.0,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
@@ -68,59 +68,59 @@
     }
   ],
   "todaysBrief": [
-    "Maybank (1155.KL) is reviewing its loan exposure in light of tightening U.S. semiconductor export restrictions following a recent earnings miss driven by weaker-than-expected revenue.",
-    "Apple (AAPL) continues to lead Big Tech performance through late 2026, benefiting from its disciplined capital expenditure profile relative to heavy hyperscaler spending.",
-    "Axis REIT (5106.KL) retains strong institutional support with a 65% ownership base, supported by steady EPS growth across its logistics and industrial real estate portfolio.",
-    "Nvidia (NVDA) remains at the center of 2027 hardware-versus-model investment debates as markets assess hyperscaler capex durability against emerging private labs."
+    "The US Senate passed new chip export control legislation affecting semiconductor leaders like Nvidia, forwarding the regulatory package to the House.",
+    "Maybank is actively reviewing its credit and client portfolio exposure following the escalation of US semiconductor restrictions.",
+    "Analysts project AI could expand to account for 15% to 20% of Apple's high-margin Services revenue as hardware and ecosystem integration ramps up.",
+    "Maybank missed its latest quarterly earnings estimates on weaker-than-expected top-line revenue while maintaining a cautious stance on deploying customer-facing agentic AI."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Nvidia experienced mixed trading as investors evaluated 2027 enterprise AI demand and macro uncertainty following Congressional testimonies."
+      "summary": "Nvidia experienced increased volatility as the market weighed renewed geopolitical export curbs passed by the Senate against hopes for a late-December Santa Claus rally."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Maybank traded lower after reporting weaker quarterly top-line revenue alongside management caution regarding U.S. chip curb exposures."
+      "summary": "Maybank faced downward pressure following softer-than-expected quarterly revenue and earnings alongside risks tied to US chip policy exposure."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT maintained stable price action, supported by steady institutional accumulation and resilient rental distribution yields."
+      "summary": "Axis REIT held firm on defensive positioning, buoyed by consistent EPS growth and strong institutional ownership of 65%."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple showed relative strength, advancing alongside broad-market recovery as investors favored its high-margin, low-capex business model."
+      "summary": "Apple traded constructively as optimism built around long-term AI monetization within Services and key memory supply chain agreements."
     }
   ],
   "calendar": [
     {
-      "date": "2027-01-13",
-      "ticker": "MACRO",
-      "event": "U.S. December Consumer Price Index (CPI) Release",
+      "date": "2026-12-23",
+      "ticker": "NVDA",
+      "event": "US House review of Senate chip export control legislation",
       "impact": "High"
     },
     {
-      "date": "2027-01-21",
-      "ticker": "5106.KL",
-      "event": "Axis REIT Q4 FY2026 Financial Results and Income Distribution Announcement",
-      "impact": "Medium"
+      "date": "2027-01-13",
+      "ticker": "MACRO",
+      "event": "US Consumer Price Index (CPI) release",
+      "impact": "High"
     },
     {
       "date": "2027-01-27",
       "ticker": "MACRO",
-      "event": "Federal Reserve FOMC Interest Rate Decision",
+      "event": "FOMC Interest Rate Decision",
       "impact": "High"
     },
     {
       "date": "2027-01-28",
       "ticker": "AAPL",
-      "event": "Apple Q1 FY2027 Earnings Release",
+      "event": "Q1 FY2027 Earnings Release",
       "impact": "High"
     },
     {
-      "date": "2027-02-25",
+      "date": "2027-02-18",
       "ticker": "1155.KL",
-      "event": "Maybank Q4 FY2026 Earnings & Final Dividend Declaration",
-      "impact": "High"
+      "event": "Q4 FY2026 Earnings & Dividend Announcement",
+      "impact": "Medium"
     }
   ]
 }
