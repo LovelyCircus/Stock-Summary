@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-21T13:54:25.074164+00:00",
+  "updatedAt": "2026-12-22T01:41:47.414165+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.184,
-    "weeklyChangePct": 0.33
+    "rate": 4.176,
+    "weeklyChangePct": -0.01
   },
   "stocks": [
     {
@@ -14,8 +14,8 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 141.22,
-      "dailyChangePct": 2.5,
+      "price": 141.44,
+      "dailyChangePct": 0.16,
       "bear": 14.57,
       "base": 26.0,
       "bull": 52.75,
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 9.85,
-      "dailyChangePct": -0.4,
+      "price": 9.84,
+      "dailyChangePct": -0.1,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 8.8
+      "marginOfSafetyPct": 8.9
     },
     {
       "ticker": "5106.KL",
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.72,
-      "dailyChangePct": -0.58,
+      "price": 1.75,
+      "dailyChangePct": 1.74,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 36.0
+      "marginOfSafetyPct": 33.7
     },
     {
       "ticker": "AAPL",
@@ -59,62 +59,80 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 337.76,
-      "dailyChangePct": 2.75,
+      "price": 342.01,
+      "dailyChangePct": 1.26,
       "bear": 15.74,
       "base": 28.08,
       "bull": 56.97,
-      "marginOfSafetyPct": -91.7
+      "marginOfSafetyPct": -91.8
     }
   ],
   "todaysBrief": [
-    "Nvidia surged by $700 billion over six trading sessions amid historic market cap swings, even as RBC warned of an AI infrastructure spending bubble risk by 2027 alongside fresh US export control scrutiny.",
-    "Maybank (1155.KL) is reviewing credit and market exposure following tighter US chip curbs after posting softer-than-expected revenue and earnings.",
-    "Apple faces headline pressure as claims open for a $250 million iPhone 16 settlement, though long-term sentiment remains supported by institutional tech positioning for 2027.",
-    "Axis REIT (5106.KL) continues to see strong institutional demand with funds holding 65% of shares, driven by stable EPS growth."
+    "Apple finalized an $8.5 billion supply pact with Micron and plans to restrict free Siri AI usage to accelerate iCloud+ subscription growth amid softening services expansion.",
+    "Nvidia rebounded into the holiday week, though prominent tech investor Dan Niles voiced caution, citing multiple growth headwinds entering 2027.",
+    "Maybank is reviewing regional portfolio exposure to U.S. semiconductor export restrictions following softer-than-expected quarterly revenue and earnings.",
+    "Axis Real Estate Investment Trust remains supported by resilient EPS growth and strong institutional ownership of approximately 65%."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Nvidia posted extraordinary gains, adding roughly $700 billion in market value over six days as mega-cap momentum overwhelmed macro bubble warnings."
+      "summary": "Nvidia rallied in an AI sector rebound to start the holiday shortened period, despite mounting analyst debates regarding hardware demand sustainability in 2027."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Maybank traded defensively following an earnings and revenue miss, combined with caution surrounding tech sector exposure and US chip restrictions."
+      "summary": "Maybank faced selling pressure after reporting weaker-than-anticipated top- and bottom-line earnings alongside rising compliance scrutiny over regional semiconductor exposure."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT held firm with stable trading, bolstered by solid EPS fundamentals and an institutional ownership base exceeding 65%."
+      "summary": "Axis REIT held firm with defensive institutional flows, underpinned by consistent operational metrics and steady demand across its industrial logistics portfolio."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple tracked broader tech strength amid an AI-led recovery, shrugging off legal headlines regarding its $250 million iPhone 16 settlement."
+      "summary": "Apple pushed its year-to-date advance above 20%, driven by strategic supply chain securing via Micron and new AI monetization initiatives."
     }
   ],
   "calendar": [
     {
+      "date": "2027-01-08",
+      "ticker": "MACRO",
+      "event": "US Employment Situation (Non-Farm Payrolls & Unemployment)",
+      "impact": "High"
+    },
+    {
       "date": "2027-01-13",
       "ticker": "MACRO",
-      "event": "US Consumer Price Index (CPI) Report",
+      "event": "US Consumer Price Index (CPI) Inflation Data",
       "impact": "High"
+    },
+    {
+      "date": "2027-01-21",
+      "ticker": "5106.KL",
+      "event": "Axis REIT Q4 2026 Financial Results & Distribution Declaration",
+      "impact": "Medium"
     },
     {
       "date": "2027-01-27",
       "ticker": "MACRO",
-      "event": "FOMC Interest Rate Decision",
+      "event": "Federal Reserve FOMC Interest Rate Decision",
       "impact": "High"
     },
     {
       "date": "2027-01-28",
       "ticker": "AAPL",
-      "event": "Q1 FY2027 Earnings Release (Tentative)",
+      "event": "Apple Inc. Q1 FY2027 Earnings Release",
       "impact": "High"
     },
     {
-      "date": "2027-02-18",
+      "date": "2027-02-24",
       "ticker": "NVDA",
-      "event": "Q4 FY2027 Earnings Release (Tentative)",
+      "event": "Nvidia Q4 FY2027 Earnings Release",
       "impact": "High"
+    },
+    {
+      "date": "2027-02-26",
+      "ticker": "1155.KL",
+      "event": "Malayan Banking Berhad Q4 / Full Year 2026 Earnings & Dividend Announcement",
+      "impact": "Medium"
     }
   ]
 }
