@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-22T01:41:47.414165+00:00",
+  "updatedAt": "2026-12-22T13:56:41.098055+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.176,
-    "weeklyChangePct": -0.01
+    "rate": 4.1715,
+    "weeklyChangePct": -0.12
   },
   "stocks": [
     {
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 9.84,
-      "dailyChangePct": -0.1,
+      "price": 10.0,
+      "dailyChangePct": 1.52,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 8.9
+      "marginOfSafetyPct": 7.2
     },
     {
       "ticker": "5106.KL",
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.75,
-      "dailyChangePct": 1.74,
+      "price": 1.72,
+      "dailyChangePct": 0.0,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 33.7
+      "marginOfSafetyPct": 36.0
     },
     {
       "ticker": "AAPL",
@@ -68,71 +68,59 @@
     }
   ],
   "todaysBrief": [
-    "Apple finalized an $8.5 billion supply pact with Micron and plans to restrict free Siri AI usage to accelerate iCloud+ subscription growth amid softening services expansion.",
-    "Nvidia rebounded into the holiday week, though prominent tech investor Dan Niles voiced caution, citing multiple growth headwinds entering 2027.",
-    "Maybank is reviewing regional portfolio exposure to U.S. semiconductor export restrictions following softer-than-expected quarterly revenue and earnings.",
-    "Axis Real Estate Investment Trust remains supported by resilient EPS growth and strong institutional ownership of approximately 65%."
+    "Nvidia shares paused as CEO Jensen Huang delivered a year-end apology and all-in commitment to staff amid strategic shifts and broader AI market scrutiny.",
+    "Maybank is reviewing its risk exposure to regional clients following tightened US restrictions on semiconductor exports.",
+    "Apple sustained outperformance against mega-cap tech peers, even as lackluster Vision Pro demand pivots attention toward future smart glasses.",
+    "Axis REIT gained institutional attention on the back of resilient EPS growth and a strong 65% institutional shareholder base."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Nvidia rallied in an AI sector rebound to start the holiday shortened period, despite mounting analyst debates regarding hardware demand sustainability in 2027."
+      "summary": "Nvidia consolidated as the broader semiconductor rally cooled amid emerging questions over AI monetization and enterprise trust."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Maybank faced selling pressure after reporting weaker-than-anticipated top- and bottom-line earnings alongside rising compliance scrutiny over regional semiconductor exposure."
+      "summary": "Maybank traded lower following softer-than-expected quarterly revenue figures and emerging caution regarding US chip curb spillovers."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT held firm with defensive institutional flows, underpinned by consistent operational metrics and steady demand across its industrial logistics portfolio."
+      "summary": "Axis REIT held firm with stable institutional inflows, supported by durable earnings fundamentals across its industrial portfolio."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple pushed its year-to-date advance above 20%, driven by strategic supply chain securing via Micron and new AI monetization initiatives."
+      "summary": "Apple outpaced tech rivals on robust defensive positioning, despite ongoing reports of subdued consumer traction for its Vision Pro headset."
     }
   ],
   "calendar": [
     {
       "date": "2027-01-08",
       "ticker": "MACRO",
-      "event": "US Employment Situation (Non-Farm Payrolls & Unemployment)",
+      "event": "US Non-Farm Payrolls Report",
       "impact": "High"
     },
     {
       "date": "2027-01-13",
       "ticker": "MACRO",
-      "event": "US Consumer Price Index (CPI) Inflation Data",
+      "event": "US Consumer Price Index (CPI)",
       "impact": "High"
     },
     {
-      "date": "2027-01-21",
+      "date": "2027-01-22",
       "ticker": "5106.KL",
-      "event": "Axis REIT Q4 2026 Financial Results & Distribution Declaration",
+      "event": "Q4 FY2026 Earnings and Distribution Declaration",
       "impact": "Medium"
-    },
-    {
-      "date": "2027-01-27",
-      "ticker": "MACRO",
-      "event": "Federal Reserve FOMC Interest Rate Decision",
-      "impact": "High"
     },
     {
       "date": "2027-01-28",
       "ticker": "AAPL",
-      "event": "Apple Inc. Q1 FY2027 Earnings Release",
+      "event": "Q1 FY2027 Earnings Release",
       "impact": "High"
     },
     {
       "date": "2027-02-24",
       "ticker": "NVDA",
-      "event": "Nvidia Q4 FY2027 Earnings Release",
+      "event": "Q4 FY2027 Earnings Call",
       "impact": "High"
-    },
-    {
-      "date": "2027-02-26",
-      "ticker": "1155.KL",
-      "event": "Malayan Banking Berhad Q4 / Full Year 2026 Earnings & Dividend Announcement",
-      "impact": "Medium"
     }
   ]
 }
