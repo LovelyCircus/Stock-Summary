@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-22T13:56:41.098055+00:00",
+  "updatedAt": "2026-12-23T01:43:11.217849+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.1715,
-    "weeklyChangePct": -0.12
+    "rate": 4.174,
+    "weeklyChangePct": -0.11
   },
   "stocks": [
     {
@@ -14,12 +14,12 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 141.44,
-      "dailyChangePct": 0.16,
+      "price": 134.93,
+      "dailyChangePct": -4.6,
       "bear": 14.57,
       "base": 26.0,
       "bull": 52.75,
-      "marginOfSafetyPct": -81.6
+      "marginOfSafetyPct": -80.7
     },
     {
       "ticker": "1155.KL",
@@ -30,7 +30,7 @@
       "model": "PB_ROE",
       "currency": "MYR",
       "price": 10.0,
-      "dailyChangePct": 1.52,
+      "dailyChangePct": 0.0,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.72,
-      "dailyChangePct": 0.0,
+      "price": 1.73,
+      "dailyChangePct": 0.58,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 36.0
+      "marginOfSafetyPct": 35.3
     },
     {
       "ticker": "AAPL",
@@ -59,8 +59,8 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 342.01,
-      "dailyChangePct": 1.26,
+      "price": 341.54,
+      "dailyChangePct": -0.14,
       "bear": 15.74,
       "base": 28.08,
       "bull": 56.97,
@@ -68,47 +68,41 @@
     }
   ],
   "todaysBrief": [
-    "Nvidia shares paused as CEO Jensen Huang delivered a year-end apology and all-in commitment to staff amid strategic shifts and broader AI market scrutiny.",
-    "Maybank is reviewing its risk exposure to regional clients following tightened US restrictions on semiconductor exports.",
-    "Apple sustained outperformance against mega-cap tech peers, even as lackluster Vision Pro demand pivots attention toward future smart glasses.",
-    "Axis REIT gained institutional attention on the back of resilient EPS growth and a strong 65% institutional shareholder base."
+    "Nvidia faces renewed headwind as Wall Street digests tighter US chip export curbs, even as CEO Jensen Huang pledges to build a massive enterprise recurring-revenue business.",
+    "Apple is positioned to finish as 2026's top-performing 'Magnificent Seven' stock, buoyed by expanding margins in services and consumer adoption of AI-enabled devices.",
+    "Maybank (1155.KL) is reviewing its regional credit and supply chain exposure following US chip restrictions, while digesting weaker-than-expected top- and bottom-line earnings.",
+    "Axis REIT (5106.KL) attracts strong institutional interest with 65% ownership, backed by robust industrial EPS growth and defensive yield characteristics."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Nvidia consolidated as the broader semiconductor rally cooled amid emerging questions over AI monetization and enterprise trust."
+      "summary": "Shares faced selling pressure as fresh US chip export regulations to China overshadowed management's long-term recurring revenue targets."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Maybank traded lower following softer-than-expected quarterly revenue figures and emerging caution regarding US chip curb spillovers."
+      "summary": "Slipped modestly after missing consensus quarterly earnings and revenue estimates, compounded by cautious institutional sentiment on regional tech exposure."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT held firm with stable institutional inflows, supported by durable earnings fundamentals across its industrial portfolio."
+      "summary": "Held firm with stable trading volume, supported by sustained institutional accumulation and steady industrial distribution forecasts."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple outpaced tech rivals on robust defensive positioning, despite ongoing reports of subdued consumer traction for its Vision Pro headset."
+      "summary": "Outperformed broader tech benchmarks as year-end flows favored its resilient cash generation and AI device replacement cycle."
     }
   ],
   "calendar": [
     {
-      "date": "2027-01-08",
-      "ticker": "MACRO",
-      "event": "US Non-Farm Payrolls Report",
-      "impact": "High"
-    },
-    {
       "date": "2027-01-13",
       "ticker": "MACRO",
-      "event": "US Consumer Price Index (CPI)",
+      "event": "US Consumer Price Index (Dec 2026)",
       "impact": "High"
     },
     {
-      "date": "2027-01-22",
-      "ticker": "5106.KL",
-      "event": "Q4 FY2026 Earnings and Distribution Declaration",
-      "impact": "Medium"
+      "date": "2027-01-27",
+      "ticker": "MACRO",
+      "event": "FOMC Interest Rate Decision",
+      "impact": "High"
     },
     {
       "date": "2027-01-28",
@@ -117,9 +111,21 @@
       "impact": "High"
     },
     {
+      "date": "2027-02-18",
+      "ticker": "5106.KL",
+      "event": "Q4 FY2026 Financial Results & Income Distribution",
+      "impact": "Medium"
+    },
+    {
       "date": "2027-02-24",
       "ticker": "NVDA",
-      "event": "Q4 FY2027 Earnings Call",
+      "event": "Q4 FY2027 Earnings Release",
+      "impact": "High"
+    },
+    {
+      "date": "2027-02-25",
+      "ticker": "1155.KL",
+      "event": "Full Year 2026 Earnings & Final Dividend Announcement",
       "impact": "High"
     }
   ]
