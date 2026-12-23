@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-23T01:43:11.217849+00:00",
+  "updatedAt": "2026-12-23T13:55:19.604453+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.174,
-    "weeklyChangePct": -0.11
+    "rate": 4.168,
+    "weeklyChangePct": -0.25
   },
   "stocks": [
     {
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 10.0,
-      "dailyChangePct": 0.0,
+      "price": 9.96,
+      "dailyChangePct": -0.4,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 7.2
+      "marginOfSafetyPct": 7.6
     },
     {
       "ticker": "5106.KL",
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.73,
-      "dailyChangePct": 0.58,
+      "price": 1.74,
+      "dailyChangePct": 1.16,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 35.3
+      "marginOfSafetyPct": 34.5
     },
     {
       "ticker": "AAPL",
@@ -68,40 +68,40 @@
     }
   ],
   "todaysBrief": [
-    "Nvidia faces renewed headwind as Wall Street digests tighter US chip export curbs, even as CEO Jensen Huang pledges to build a massive enterprise recurring-revenue business.",
-    "Apple is positioned to finish as 2026's top-performing 'Magnificent Seven' stock, buoyed by expanding margins in services and consumer adoption of AI-enabled devices.",
-    "Maybank (1155.KL) is reviewing its regional credit and supply chain exposure following US chip restrictions, while digesting weaker-than-expected top- and bottom-line earnings.",
-    "Axis REIT (5106.KL) attracts strong institutional interest with 65% ownership, backed by robust industrial EPS growth and defensive yield characteristics."
+    "Semiconductor sentiment faces renewed headwinds as political rhetoric suggests the proposed China Chip Bill could trigger severe drawdowns across chipmakers, including Nvidia.",
+    "Maybank is reviewing its risk exposure in the wake of expanding US chip restrictions, while also managing market fallout from a recent top- and bottom-line earnings miss.",
+    "Apple continues to see positive Wall Street revisions heading into 2027, with Yorkville reiterating a $400 price target driven by resilient iPhone sales and AI integration.",
+    "Axis REIT maintains strong institutional support with 65% ownership, backed by sustained EPS growth and resilient industrial asset fundamentals."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Shares faced selling pressure as fresh US chip export regulations to China overshadowed management's long-term recurring revenue targets."
+      "summary": "Nvidia traded under pressure as emerging rhetoric around tighter China chip legislation and AI data center power constraints offset broad AI enthusiasm."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Slipped modestly after missing consensus quarterly earnings and revenue estimates, compounded by cautious institutional sentiment on regional tech exposure."
+      "summary": "Maybank shares softened following disappointing quarterly earnings and revenue, alongside rising caution over portfolio exposure to US semiconductor restrictions."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Held firm with stable trading volume, supported by sustained institutional accumulation and steady industrial distribution forecasts."
+      "summary": "Axis REIT traded flat to slightly higher, underpinned by defensive yield stability and robust 65% institutional holding."
     },
     {
       "ticker": "AAPL",
-      "summary": "Outperformed broader tech benchmarks as year-end flows favored its resilient cash generation and AI device replacement cycle."
+      "summary": "Apple posted modest gains as investors positioned for 2027 AI upgrade tailwinds and analyst price target affirmations up to $400."
     }
   ],
   "calendar": [
     {
       "date": "2027-01-13",
       "ticker": "MACRO",
-      "event": "US Consumer Price Index (Dec 2026)",
+      "event": "US Consumer Price Index (CPI) Report",
       "impact": "High"
     },
     {
       "date": "2027-01-27",
       "ticker": "MACRO",
-      "event": "FOMC Interest Rate Decision",
+      "event": "Federal Reserve FOMC Policy Decision",
       "impact": "High"
     },
     {
@@ -109,12 +109,6 @@
       "ticker": "AAPL",
       "event": "Q1 FY2027 Earnings Release",
       "impact": "High"
-    },
-    {
-      "date": "2027-02-18",
-      "ticker": "5106.KL",
-      "event": "Q4 FY2026 Financial Results & Income Distribution",
-      "impact": "Medium"
     },
     {
       "date": "2027-02-24",
@@ -125,8 +119,8 @@
     {
       "date": "2027-02-25",
       "ticker": "1155.KL",
-      "event": "Full Year 2026 Earnings & Final Dividend Announcement",
-      "impact": "High"
+      "event": "Q4 FY2026 Earnings Release",
+      "impact": "Medium"
     }
   ]
 }
