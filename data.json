@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-24T01:51:21.382860+00:00",
+  "updatedAt": "2026-12-24T13:53:07.770595+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.1495,
-    "weeklyChangePct": -0.73
+    "rate": 4.155,
+    "weeklyChangePct": -0.6
   },
   "stocks": [
     {
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 10.0,
-      "dailyChangePct": 0.4,
+      "price": 10.1,
+      "dailyChangePct": 1.41,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 7.2
+      "marginOfSafetyPct": 6.1
     },
     {
       "ticker": "5106.KL",
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.73,
-      "dailyChangePct": -0.57,
+      "price": 1.76,
+      "dailyChangePct": 1.15,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 35.3
+      "marginOfSafetyPct": 33.0
     },
     {
       "ticker": "AAPL",
@@ -68,40 +68,41 @@
     }
   ],
   "todaysBrief": [
-    "Nvidia faces credit scrutiny following an S&P credit rating downgrade and emerging operational concerns highlighted during Jensen Huang's recent speaking tour.",
-    "Maybank (1155.KL) is reviewing its portfolio exposure amid tightening US chip curbs after missing quarterly earnings and revenue expectations.",
-    "Apple (AAPL) sentiment remains supported by strong Q3 momentum and bullish bank forecasts projecting 10 million iPhone Duo unit sales.",
-    "Axis REIT (5106.KL) continues to see solid backing from institutional investors, who hold a 65% stake supported by steady EPS growth."
+    "Nvidia faces mounting executive scrutiny as prominent commentators call for leadership changes following a turbulent year marked by a $1.2 trillion market valuation drop.",
+    "Maybank is reviewing its loan and client exposure in response to expanding US chip export curbs, while simultaneously moderating customer-facing agentic AI rollouts to manage trust risk.",
+    "Maybank posted weaker-than-expected earnings and top-line revenue, prompting increased focus on its dividend sustainability and regional wealth expansion in Singapore.",
+    "Axis Real Estate Investment Trust continues to see strong institutional sponsorship, with 65% ownership underpinned by stable EPS growth.",
+    "Apple appears insulated from European regulatory actions after Dutch authorities halted Meta smart glasses sales with analysts projecting minimal industry-wide impact."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Nvidia experienced selling pressure following S&P's credit rating downgrade and investor caution over potential first-quarter headwinds."
+      "summary": "Nvidia experienced heavy selling pressure driven by heightened executive leadership debate and broad sentiment fatigue following steep multi-quarter market value declines."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Maybank trended lower after posting weaker-than-expected revenue and earnings while evaluating credit risk from US semiconductor export restrictions."
+      "summary": "Maybank traded lower after reporting an earnings and revenue miss, further pressured by uncertainty surrounding regional exposure to US semiconductor restrictions."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT traded stably, buoyed by strong institutional ownership and confidence in its underlying earnings growth."
+      "summary": "Axis REIT held steady, underpinned by a solid 65% institutional shareholder base and positive sentiment around underlying earnings growth."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple displayed resilience amid broader choppy trading, supported by positive long-term hardware demand expectations and past quarterly outperformance."
+      "summary": "Apple consolidated within a tight band as investors reaffirmed confidence in its defensive mega-cap positioning despite light holiday trading volume."
     }
   ],
   "calendar": [
     {
       "date": "2027-01-13",
       "ticker": "MACRO",
-      "event": "US Consumer Price Index (CPI) Report",
+      "event": "US Consumer Price Index (CPI) Release",
       "impact": "High"
     },
     {
       "date": "2027-01-27",
       "ticker": "MACRO",
-      "event": "Federal Reserve FOMC Interest Rate Decision",
+      "event": "FOMC Interest Rate Decision & Press Conference",
       "impact": "High"
     },
     {
@@ -111,15 +112,9 @@
       "impact": "High"
     },
     {
-      "date": "2027-02-24",
-      "ticker": "NVDA",
-      "event": "Q4 FY2027 Earnings Release",
-      "impact": "High"
-    },
-    {
       "date": "2027-02-25",
       "ticker": "1155.KL",
-      "event": "Q4 FY2026 Financial Results & Dividend Declaration",
+      "event": "Q4 FY2026 Financial Results and Final Dividend Announcement",
       "impact": "Medium"
     }
   ]
