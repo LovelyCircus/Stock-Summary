@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-23T13:55:19.604453+00:00",
+  "updatedAt": "2026-12-24T01:51:21.382860+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.168,
-    "weeklyChangePct": -0.25
+    "rate": 4.1495,
+    "weeklyChangePct": -0.73
   },
   "stocks": [
     {
@@ -14,12 +14,12 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 134.93,
-      "dailyChangePct": -4.6,
+      "price": 140.81,
+      "dailyChangePct": 4.36,
       "bear": 14.57,
       "base": 26.0,
       "bull": 52.75,
-      "marginOfSafetyPct": -80.7
+      "marginOfSafetyPct": -81.5
     },
     {
       "ticker": "1155.KL",
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 9.96,
-      "dailyChangePct": -0.4,
+      "price": 10.0,
+      "dailyChangePct": 0.4,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 7.6
+      "marginOfSafetyPct": 7.2
     },
     {
       "ticker": "5106.KL",
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.74,
-      "dailyChangePct": 1.16,
+      "price": 1.73,
+      "dailyChangePct": -0.57,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 34.5
+      "marginOfSafetyPct": 35.3
     },
     {
       "ticker": "AAPL",
@@ -59,8 +59,8 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 341.54,
-      "dailyChangePct": -0.14,
+      "price": 342.43,
+      "dailyChangePct": 0.26,
       "bear": 15.74,
       "base": 28.08,
       "bull": 56.97,
@@ -68,27 +68,27 @@
     }
   ],
   "todaysBrief": [
-    "Semiconductor sentiment faces renewed headwinds as political rhetoric suggests the proposed China Chip Bill could trigger severe drawdowns across chipmakers, including Nvidia.",
-    "Maybank is reviewing its risk exposure in the wake of expanding US chip restrictions, while also managing market fallout from a recent top- and bottom-line earnings miss.",
-    "Apple continues to see positive Wall Street revisions heading into 2027, with Yorkville reiterating a $400 price target driven by resilient iPhone sales and AI integration.",
-    "Axis REIT maintains strong institutional support with 65% ownership, backed by sustained EPS growth and resilient industrial asset fundamentals."
+    "Nvidia faces credit scrutiny following an S&P credit rating downgrade and emerging operational concerns highlighted during Jensen Huang's recent speaking tour.",
+    "Maybank (1155.KL) is reviewing its portfolio exposure amid tightening US chip curbs after missing quarterly earnings and revenue expectations.",
+    "Apple (AAPL) sentiment remains supported by strong Q3 momentum and bullish bank forecasts projecting 10 million iPhone Duo unit sales.",
+    "Axis REIT (5106.KL) continues to see solid backing from institutional investors, who hold a 65% stake supported by steady EPS growth."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Nvidia traded under pressure as emerging rhetoric around tighter China chip legislation and AI data center power constraints offset broad AI enthusiasm."
+      "summary": "Nvidia experienced selling pressure following S&P's credit rating downgrade and investor caution over potential first-quarter headwinds."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Maybank shares softened following disappointing quarterly earnings and revenue, alongside rising caution over portfolio exposure to US semiconductor restrictions."
+      "summary": "Maybank trended lower after posting weaker-than-expected revenue and earnings while evaluating credit risk from US semiconductor export restrictions."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT traded flat to slightly higher, underpinned by defensive yield stability and robust 65% institutional holding."
+      "summary": "Axis REIT traded stably, buoyed by strong institutional ownership and confidence in its underlying earnings growth."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple posted modest gains as investors positioned for 2027 AI upgrade tailwinds and analyst price target affirmations up to $400."
+      "summary": "Apple displayed resilience amid broader choppy trading, supported by positive long-term hardware demand expectations and past quarterly outperformance."
     }
   ],
   "calendar": [
@@ -101,7 +101,7 @@
     {
       "date": "2027-01-27",
       "ticker": "MACRO",
-      "event": "Federal Reserve FOMC Policy Decision",
+      "event": "Federal Reserve FOMC Interest Rate Decision",
       "impact": "High"
     },
     {
@@ -119,7 +119,7 @@
     {
       "date": "2027-02-25",
       "ticker": "1155.KL",
-      "event": "Q4 FY2026 Earnings Release",
+      "event": "Q4 FY2026 Financial Results & Dividend Declaration",
       "impact": "Medium"
     }
   ]
