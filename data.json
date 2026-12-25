@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-24T13:53:07.770595+00:00",
+  "updatedAt": "2026-12-25T01:44:57.163278+00:00",
   "fx": {
     "pair": "USD/MYR",
     "rate": 4.155,
-    "weeklyChangePct": -0.6
+    "weeklyChangePct": -0.65
   },
   "stocks": [
     {
@@ -14,12 +14,12 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 140.81,
-      "dailyChangePct": 4.36,
+      "price": 141.83,
+      "dailyChangePct": 0.72,
       "bear": 14.57,
       "base": 26.0,
       "bull": 52.75,
-      "marginOfSafetyPct": -81.5
+      "marginOfSafetyPct": -81.7
     },
     {
       "ticker": "1155.KL",
@@ -59,50 +59,50 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 342.43,
-      "dailyChangePct": 0.26,
+      "price": 345.67,
+      "dailyChangePct": 0.95,
       "bear": 15.74,
       "base": 28.08,
       "bull": 56.97,
-      "marginOfSafetyPct": -91.8
+      "marginOfSafetyPct": -91.9
     }
   ],
   "todaysBrief": [
-    "Nvidia faces mounting executive scrutiny as prominent commentators call for leadership changes following a turbulent year marked by a $1.2 trillion market valuation drop.",
-    "Maybank is reviewing its loan and client exposure in response to expanding US chip export curbs, while simultaneously moderating customer-facing agentic AI rollouts to manage trust risk.",
-    "Maybank posted weaker-than-expected earnings and top-line revenue, prompting increased focus on its dividend sustainability and regional wealth expansion in Singapore.",
-    "Axis Real Estate Investment Trust continues to see strong institutional sponsorship, with 65% ownership underpinned by stable EPS growth.",
-    "Apple appears insulated from European regulatory actions after Dutch authorities halted Meta smart glasses sales with analysts projecting minimal industry-wide impact."
+    "Apple has reclaimed the title of the world's most valuable company, nearing a $5 trillion market capitalization as cash generation remains robust.",
+    "President Trump announced plans to sign sweeping AI chip export legislation, introducing fresh regulatory scrutiny and market shifts for Nvidia.",
+    "Maybank initiated a review of its loan and financing exposure to the technology sector following newly enacted US semiconductor export restrictions.",
+    "Maybank missed its latest quarterly earnings estimates with softer-than-expected revenue, while tech leadership signaled a cautious approach to deploying agentic AI.",
+    "Axis REIT drew sustained institutional demand with institutional ownership reaching 65%, supported by ongoing EPS growth."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Nvidia experienced heavy selling pressure driven by heightened executive leadership debate and broad sentiment fatigue following steep multi-quarter market value declines."
+      "summary": "Nvidia traded with heightened volatility as impending US AI chip export legislation cast uncertainty over its 2027 growth narrative. The stock ceded its top global market cap standing to Apple following a choppy close to 2026."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Maybank traded lower after reporting an earnings and revenue miss, further pressured by uncertainty surrounding regional exposure to US semiconductor restrictions."
+      "summary": "Maybank faced downward pressure after reporting a miss on quarterly revenue and earnings metrics. Sentiment was further weighed down by the bank's operational review of exposure to US chip trade curbs."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT held steady, underpinned by a solid 65% institutional shareholder base and positive sentiment around underlying earnings growth."
+      "summary": "Axis REIT demonstrated steady defensive performance amid broader market fluctuations. The trust continues to be anchored by 65% institutional ownership and resilient earnings metrics."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple consolidated within a tight band as investors reaffirmed confidence in its defensive mega-cap positioning despite light holiday trading volume."
+      "summary": "Apple rallied to reclaim the crown as the world's most valuable publicly traded company, approaching the $5 trillion threshold. The advance was driven by strong cash flow consistency and investor rotation out of high-volatility semiconductor names."
     }
   ],
   "calendar": [
     {
       "date": "2027-01-13",
       "ticker": "MACRO",
-      "event": "US Consumer Price Index (CPI) Release",
+      "event": "US December Consumer Price Index (CPI) Release",
       "impact": "High"
     },
     {
       "date": "2027-01-27",
       "ticker": "MACRO",
-      "event": "FOMC Interest Rate Decision & Press Conference",
+      "event": "FOMC Interest Rate Decision and Policy Statement",
       "impact": "High"
     },
     {
@@ -112,10 +112,22 @@
       "impact": "High"
     },
     {
-      "date": "2027-02-25",
-      "ticker": "1155.KL",
-      "event": "Q4 FY2026 Financial Results and Final Dividend Announcement",
+      "date": "2027-02-18",
+      "ticker": "5106.KL",
+      "event": "Q4 FY2026 Financial Results and Distribution Declaration",
       "impact": "Medium"
+    },
+    {
+      "date": "2027-02-24",
+      "ticker": "NVDA",
+      "event": "Q4 FY2027 Earnings Call",
+      "impact": "High"
+    },
+    {
+      "date": "2027-02-26",
+      "ticker": "1155.KL",
+      "event": "Q4 FY2026 Full-Year Earnings and Final Dividend Announcement",
+      "impact": "High"
     }
   ]
 }
