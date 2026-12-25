@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-25T01:44:57.163278+00:00",
+  "updatedAt": "2026-12-25T13:49:58.521499+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.155,
-    "weeklyChangePct": -0.65
+    "rate": 4.1565,
+    "weeklyChangePct": -0.61
   },
   "stocks": [
     {
@@ -68,41 +68,40 @@
     }
   ],
   "todaysBrief": [
-    "Apple has reclaimed the title of the world's most valuable company, nearing a $5 trillion market capitalization as cash generation remains robust.",
-    "President Trump announced plans to sign sweeping AI chip export legislation, introducing fresh regulatory scrutiny and market shifts for Nvidia.",
-    "Maybank initiated a review of its loan and financing exposure to the technology sector following newly enacted US semiconductor export restrictions.",
-    "Maybank missed its latest quarterly earnings estimates with softer-than-expected revenue, while tech leadership signaled a cautious approach to deploying agentic AI.",
-    "Axis REIT drew sustained institutional demand with institutional ownership reaching 65%, supported by ongoing EPS growth."
+    "Apple is facing valuation headwinds as Michael Burry initiated a short position, though analysts highlight its ability to lead in local on-device AI without heavy hyperscaler capex.",
+    "Nvidia sentiment is weighed down by substantial insider selling and rising analyst concerns that any hyperscaler capex slowdown could trigger further downside.",
+    "Maybank (1155.KL) missed recent earnings expectations on softer revenues while taking a cautious stance on deploying customer-facing agentic AI.",
+    "Axis REIT (5106.KL) continues to see institutional accumulation, with funds controlling 65% of shares driven by steady EPS expansion."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Nvidia traded with heightened volatility as impending US AI chip export legislation cast uncertainty over its 2027 growth narrative. The stock ceded its top global market cap standing to Apple following a choppy close to 2026."
+      "summary": "Shares faced selling pressure driven by reports of a $1.39 billion insider sale and investor caution regarding hyperscaler capex sustainability heading into 2027."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Maybank faced downward pressure after reporting a miss on quarterly revenue and earnings metrics. Sentiment was further weighed down by the bank's operational review of exposure to US chip trade curbs."
+      "summary": "The stock retreated following weaker-than-expected revenue and earnings results, alongside leadership's conservative outlook on AI integration."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT demonstrated steady defensive performance amid broader market fluctuations. The trust continues to be anchored by 65% institutional ownership and resilient earnings metrics."
+      "summary": "Traded steadily as institutional ownership held strong at 65%, supported by solid fundamentals and consistent EPS growth."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple rallied to reclaim the crown as the world's most valuable publicly traded company, approaching the $5 trillion threshold. The advance was driven by strong cash flow consistency and investor rotation out of high-volatility semiconductor names."
+      "summary": "Shares wobbled under broader mega-cap valuation scrutiny and a new short position from Michael Burry, counterbalanced by long-term optimism on its edge AI positioning."
     }
   ],
   "calendar": [
     {
       "date": "2027-01-13",
       "ticker": "MACRO",
-      "event": "US December Consumer Price Index (CPI) Release",
+      "event": "US December CPI Inflation Report",
       "impact": "High"
     },
     {
       "date": "2027-01-27",
       "ticker": "MACRO",
-      "event": "FOMC Interest Rate Decision and Policy Statement",
+      "event": "FOMC Interest Rate Decision",
       "impact": "High"
     },
     {
@@ -114,20 +113,20 @@
     {
       "date": "2027-02-18",
       "ticker": "5106.KL",
-      "event": "Q4 FY2026 Financial Results and Distribution Declaration",
+      "event": "Q4 2026 Financial Results & Income Distribution Announcement",
       "impact": "Medium"
     },
     {
       "date": "2027-02-24",
       "ticker": "NVDA",
-      "event": "Q4 FY2027 Earnings Call",
+      "event": "Q4 FY2027 Earnings Release",
       "impact": "High"
     },
     {
       "date": "2027-02-26",
       "ticker": "1155.KL",
-      "event": "Q4 FY2026 Full-Year Earnings and Final Dividend Announcement",
-      "impact": "High"
+      "event": "Q4 2026 Full Year Earnings Announcement",
+      "impact": "Medium"
     }
   ]
 }
