@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-28T01:52:57.316906+00:00",
+  "updatedAt": "2026-12-28T14:10:00.673606+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.153,
-    "weeklyChangePct": -0.71
+    "rate": 4.1645,
+    "weeklyChangePct": -0.43
   },
   "stocks": [
     {
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 10.08,
-      "dailyChangePct": -0.2,
+      "price": 10.12,
+      "dailyChangePct": 0.2,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 6.3
+      "marginOfSafetyPct": 5.9
     },
     {
       "ticker": "5106.KL",
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.76,
-      "dailyChangePct": 0.0,
+      "price": 1.78,
+      "dailyChangePct": 1.14,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 33.0
+      "marginOfSafetyPct": 31.5
     },
     {
       "ticker": "AAPL",
@@ -68,28 +68,27 @@
     }
   ],
   "todaysBrief": [
-    "Nvidia (NVDA) is in focus over a reported $12.93 billion AI deal with open-source AI implications, new US export curbs shifting attention to non-China AI demand, and supportive supplier developments for 2027.",
-    "Malayan Banking Berhad (1155.KL) missed earnings expectations on weaker-than-expected revenue while outlining Singapore growth plans around cross-border flows and the silver economy.",
-    "Maybank (1155.KL) also noted a cautious approach to deploying customer-facing agentic AI to protect customer trust and highlighted alignment between Islamic finance and ESG.",
-    "Axis Real Estate Investment Trust (5106.KL) drew positive coverage citing EPS growth and 65% institutional investor ownership.",
-    "Apple (AAPL) faces highlighted geopolitical risk discussions around White House warnings on Taiwan alongside general Magnificent Seven coverage, with no AAPL-specific corporate news in the provided headlines."
+    "NVDA faces cautious AI-spending commentary after Microsoft CEO Satya Nadella warned on the AI spending frenzy, Michael Burry favored Broadcom over Nvidia, and headlines cited a 36% BofA cut.",
+    "1155.KL (Maybank) missed earnings with weaker-than-expected revenue while management emphasized caution on customer-facing agentic AI and growth via Singapore's silver economy and cross-border flows.",
+    "5106.KL (Axis REIT) highlighted EPS growth alongside strong institutional backing, with institutional investors holding 65% of the trust.",
+    "AAPL features in year-end 2027 outlook coverage as Mizuho's Klein and Magnificent Seven roundups weigh top tech picks and avoids heading into the new year."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Specific share price movement data was not provided. Recent news flow was driven by a $12.93 billion AI deal, new US export curbs impacting chip demand outside China, and supplier updates ahead of 2027."
+      "summary": "Specific price-move data is not available in the provided feed; recent coverage centered on AI spending warnings from Microsoft's CEO, competitive commentary favoring Broadcom, and divided analyst sentiment."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Specific share price movement data was not provided. Key drivers in recent headlines included an earnings and revenue miss, dividend analysis, and management commentary on Singapore expansion and cautious AI rollout."
+      "summary": "Specific price-move data is not available in the provided feed; key drivers were an earnings and revenue miss, dividend analysis, and strategic commentary on cautious AI deployment and regional growth."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Specific share price movement data was not provided. Headlines highlighted the trust's EPS growth profile and high institutional backing at 65% ownership."
+      "summary": "Specific price-move data is not available in the provided feed; recent headlines emphasized EPS growth and 65% institutional ownership."
     },
     {
       "ticker": "AAPL",
-      "summary": "Specific share price movement data was not provided. Provided headlines contained no AAPL-specific catalysts, focusing instead on Taiwan geopolitical risks to US equities and broad Magnificent Seven comparisons."
+      "summary": "Specific price-move data is not available in the provided feed; headlines focused on 2027 tech and Magnificent Seven stock-pick lists rather than company-specific fundamentals."
     }
   ],
   "calendar": []
