@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-25T13:49:58.521499+00:00",
+  "updatedAt": "2026-12-28T01:52:57.316906+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.1565,
-    "weeklyChangePct": -0.61
+    "rate": 4.153,
+    "weeklyChangePct": -0.71
   },
   "stocks": [
     {
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 10.1,
-      "dailyChangePct": 1.41,
+      "price": 10.08,
+      "dailyChangePct": -0.2,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 6.1
+      "marginOfSafetyPct": 6.3
     },
     {
       "ticker": "5106.KL",
@@ -45,7 +45,7 @@
       "model": "DDM",
       "currency": "MYR",
       "price": 1.76,
-      "dailyChangePct": 1.15,
+      "dailyChangePct": 0.0,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
@@ -68,65 +68,29 @@
     }
   ],
   "todaysBrief": [
-    "Apple is facing valuation headwinds as Michael Burry initiated a short position, though analysts highlight its ability to lead in local on-device AI without heavy hyperscaler capex.",
-    "Nvidia sentiment is weighed down by substantial insider selling and rising analyst concerns that any hyperscaler capex slowdown could trigger further downside.",
-    "Maybank (1155.KL) missed recent earnings expectations on softer revenues while taking a cautious stance on deploying customer-facing agentic AI.",
-    "Axis REIT (5106.KL) continues to see institutional accumulation, with funds controlling 65% of shares driven by steady EPS expansion."
+    "Nvidia (NVDA) is in focus over a reported $12.93 billion AI deal with open-source AI implications, new US export curbs shifting attention to non-China AI demand, and supportive supplier developments for 2027.",
+    "Malayan Banking Berhad (1155.KL) missed earnings expectations on weaker-than-expected revenue while outlining Singapore growth plans around cross-border flows and the silver economy.",
+    "Maybank (1155.KL) also noted a cautious approach to deploying customer-facing agentic AI to protect customer trust and highlighted alignment between Islamic finance and ESG.",
+    "Axis Real Estate Investment Trust (5106.KL) drew positive coverage citing EPS growth and 65% institutional investor ownership.",
+    "Apple (AAPL) faces highlighted geopolitical risk discussions around White House warnings on Taiwan alongside general Magnificent Seven coverage, with no AAPL-specific corporate news in the provided headlines."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Shares faced selling pressure driven by reports of a $1.39 billion insider sale and investor caution regarding hyperscaler capex sustainability heading into 2027."
+      "summary": "Specific share price movement data was not provided. Recent news flow was driven by a $12.93 billion AI deal, new US export curbs impacting chip demand outside China, and supplier updates ahead of 2027."
     },
     {
       "ticker": "1155.KL",
-      "summary": "The stock retreated following weaker-than-expected revenue and earnings results, alongside leadership's conservative outlook on AI integration."
+      "summary": "Specific share price movement data was not provided. Key drivers in recent headlines included an earnings and revenue miss, dividend analysis, and management commentary on Singapore expansion and cautious AI rollout."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Traded steadily as institutional ownership held strong at 65%, supported by solid fundamentals and consistent EPS growth."
+      "summary": "Specific share price movement data was not provided. Headlines highlighted the trust's EPS growth profile and high institutional backing at 65% ownership."
     },
     {
       "ticker": "AAPL",
-      "summary": "Shares wobbled under broader mega-cap valuation scrutiny and a new short position from Michael Burry, counterbalanced by long-term optimism on its edge AI positioning."
+      "summary": "Specific share price movement data was not provided. Provided headlines contained no AAPL-specific catalysts, focusing instead on Taiwan geopolitical risks to US equities and broad Magnificent Seven comparisons."
     }
   ],
-  "calendar": [
-    {
-      "date": "2027-01-13",
-      "ticker": "MACRO",
-      "event": "US December CPI Inflation Report",
-      "impact": "High"
-    },
-    {
-      "date": "2027-01-27",
-      "ticker": "MACRO",
-      "event": "FOMC Interest Rate Decision",
-      "impact": "High"
-    },
-    {
-      "date": "2027-01-28",
-      "ticker": "AAPL",
-      "event": "Q1 FY2027 Earnings Release",
-      "impact": "High"
-    },
-    {
-      "date": "2027-02-18",
-      "ticker": "5106.KL",
-      "event": "Q4 2026 Financial Results & Income Distribution Announcement",
-      "impact": "Medium"
-    },
-    {
-      "date": "2027-02-24",
-      "ticker": "NVDA",
-      "event": "Q4 FY2027 Earnings Release",
-      "impact": "High"
-    },
-    {
-      "date": "2027-02-26",
-      "ticker": "1155.KL",
-      "event": "Q4 2026 Full Year Earnings Announcement",
-      "impact": "Medium"
-    }
-  ]
+  "calendar": []
 }
