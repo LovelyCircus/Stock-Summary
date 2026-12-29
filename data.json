@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-29T02:37:59.582794+00:00",
+  "updatedAt": "2026-12-29T13:57:09.447717+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.165,
-    "weeklyChangePct": -0.17
+    "rate": 4.157,
+    "weeklyChangePct": -0.36
   },
   "stocks": [
     {
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 10.16,
-      "dailyChangePct": 0.4,
+      "price": 10.32,
+      "dailyChangePct": 1.98,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 5.5
+      "marginOfSafetyPct": 3.9
     },
     {
       "ticker": "5106.KL",
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.8,
-      "dailyChangePct": 1.12,
+      "price": 1.77,
+      "dailyChangePct": -0.56,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 30.0
+      "marginOfSafetyPct": 32.2
     },
     {
       "ticker": "AAPL",
@@ -68,58 +68,58 @@
     }
   ],
   "todaysBrief": [
-    "Nvidia faces renewed cross-currents as rising Taiwan geopolitical risks and impending US export control revisions temper enthusiasm from Anthropic's momentum.",
-    "Apple may secure cost and supply chain relief following the Pentagon's decision to remove China's top DRAM manufacturer from its military blacklist.",
-    "Malayan Banking (1155.KL) posted weaker-than-expected quarterly earnings and revenue, while management adopted a cautious stance toward deploying customer-facing agentic AI.",
-    "Axis REIT (5106.KL) attracts defensive interest heading into the new year on the back of resilient EPS growth and industrial asset demand."
+    "Nvidia faces macro headwinds amid ongoing debate over tightening US chip export controls and recent price weakness, even as Elon Musk noted SpaceX pays standard market rates for its processors.",
+    "Apple trades near $344 amid technical indecision as markets evaluate potential geopolitical retaliation from China and looming semiconductor foundry price hikes.",
+    "Maybank is adopting a measured approach to agentic AI deployment to protect client trust while managing revenue softness following recent earnings misses.",
+    "Axis REIT continues to attract investor attention driven by steady EPS growth and resilient industrial portfolio performance."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Shares finished flat as strong performance from key AI partners was counterbalanced by mounting caution over Taiwan exposure and potential Washington chip export restrictions."
+      "summary": "Nvidia experienced a pullback amid heightened regulatory scrutiny on chip controls and fund reallocations, despite ongoing robust demand across private enterprise and aerospace clients."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Slumped following a miss across top- and bottom-line quarterly earnings, though dividend yield expectations limited deeper drawdowns."
+      "summary": "Maybank traded defensively as investors digested weaker-than-expected revenue and earnings results, with downside protected by its high dividend yield."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Traded steadily higher as positive market sentiment gathered around its structural EPS growth and defensive industrial portfolio metrics."
+      "summary": "Axis REIT held firm with a slight upward bias, supported by sustained EPS expansion and stable industrial real estate fundamentals."
     },
     {
       "ticker": "AAPL",
-      "summary": "Held resilient amid broader index weakness driven by geopolitical friction, aided by prospective component cost savings from delisted Chinese DRAM suppliers."
+      "summary": "Apple consolidated around the $344 level as neutral technical momentum met mounting concerns over supply-chain price hikes and US-China trade friction."
     }
   ],
   "calendar": [
     {
-      "date": "2027-01-08",
-      "ticker": "MACRO",
-      "event": "US Employment Situation Report (December Non-Farm Payrolls)",
-      "impact": "High"
-    },
-    {
       "date": "2027-01-13",
       "ticker": "MACRO",
-      "event": "US Consumer Price Index (CPI) Inflation Data",
+      "event": "US Consumer Price Index (CPI) Report for December 2026",
       "impact": "High"
-    },
-    {
-      "date": "2027-01-21",
-      "ticker": "5106.KL",
-      "event": "Axis REIT Q4 2026 Unaudited Financial Results and Income Distribution",
-      "impact": "Medium"
     },
     {
       "date": "2027-01-27",
       "ticker": "MACRO",
-      "event": "FOMC Interest Rate Decision",
+      "event": "FOMC Interest Rate Decision and Policy Statement",
       "impact": "High"
     },
     {
       "date": "2027-01-28",
       "ticker": "AAPL",
-      "event": "Apple Q1 FY2027 Earnings Release",
+      "event": "Q1 FY2027 Earnings Release (tentative)",
+      "impact": "High"
+    },
+    {
+      "date": "2027-02-18",
+      "ticker": "5106.KL",
+      "event": "Q4 FY2026 Financial Results and Income Distribution Announcement",
+      "impact": "Medium"
+    },
+    {
+      "date": "2027-02-24",
+      "ticker": "NVDA",
+      "event": "Q4 FY2027 Earnings Call (tentative)",
       "impact": "High"
     }
   ]
