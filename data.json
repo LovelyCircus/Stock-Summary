@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-28T14:10:00.673606+00:00",
+  "updatedAt": "2026-12-29T02:37:59.582794+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.1645,
-    "weeklyChangePct": -0.43
+    "rate": 4.165,
+    "weeklyChangePct": -0.17
   },
   "stocks": [
     {
@@ -14,8 +14,8 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 141.83,
-      "dailyChangePct": 0.72,
+      "price": 141.85,
+      "dailyChangePct": 0.01,
       "bear": 14.57,
       "base": 26.0,
       "bull": 52.75,
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 10.12,
-      "dailyChangePct": 0.2,
+      "price": 10.16,
+      "dailyChangePct": 0.4,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 5.9
+      "marginOfSafetyPct": 5.5
     },
     {
       "ticker": "5106.KL",
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.78,
-      "dailyChangePct": 1.14,
+      "price": 1.8,
+      "dailyChangePct": 1.12,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 31.5
+      "marginOfSafetyPct": 30.0
     },
     {
       "ticker": "AAPL",
@@ -59,37 +59,68 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 345.67,
-      "dailyChangePct": 0.95,
+      "price": 343.76,
+      "dailyChangePct": -0.55,
       "bear": 15.74,
       "base": 28.08,
       "bull": 56.97,
-      "marginOfSafetyPct": -91.9
+      "marginOfSafetyPct": -91.8
     }
   ],
   "todaysBrief": [
-    "NVDA faces cautious AI-spending commentary after Microsoft CEO Satya Nadella warned on the AI spending frenzy, Michael Burry favored Broadcom over Nvidia, and headlines cited a 36% BofA cut.",
-    "1155.KL (Maybank) missed earnings with weaker-than-expected revenue while management emphasized caution on customer-facing agentic AI and growth via Singapore's silver economy and cross-border flows.",
-    "5106.KL (Axis REIT) highlighted EPS growth alongside strong institutional backing, with institutional investors holding 65% of the trust.",
-    "AAPL features in year-end 2027 outlook coverage as Mizuho's Klein and Magnificent Seven roundups weigh top tech picks and avoids heading into the new year."
+    "Nvidia faces renewed cross-currents as rising Taiwan geopolitical risks and impending US export control revisions temper enthusiasm from Anthropic's momentum.",
+    "Apple may secure cost and supply chain relief following the Pentagon's decision to remove China's top DRAM manufacturer from its military blacklist.",
+    "Malayan Banking (1155.KL) posted weaker-than-expected quarterly earnings and revenue, while management adopted a cautious stance toward deploying customer-facing agentic AI.",
+    "Axis REIT (5106.KL) attracts defensive interest heading into the new year on the back of resilient EPS growth and industrial asset demand."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Specific price-move data is not available in the provided feed; recent coverage centered on AI spending warnings from Microsoft's CEO, competitive commentary favoring Broadcom, and divided analyst sentiment."
+      "summary": "Shares finished flat as strong performance from key AI partners was counterbalanced by mounting caution over Taiwan exposure and potential Washington chip export restrictions."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Specific price-move data is not available in the provided feed; key drivers were an earnings and revenue miss, dividend analysis, and strategic commentary on cautious AI deployment and regional growth."
+      "summary": "Slumped following a miss across top- and bottom-line quarterly earnings, though dividend yield expectations limited deeper drawdowns."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Specific price-move data is not available in the provided feed; recent headlines emphasized EPS growth and 65% institutional ownership."
+      "summary": "Traded steadily higher as positive market sentiment gathered around its structural EPS growth and defensive industrial portfolio metrics."
     },
     {
       "ticker": "AAPL",
-      "summary": "Specific price-move data is not available in the provided feed; headlines focused on 2027 tech and Magnificent Seven stock-pick lists rather than company-specific fundamentals."
+      "summary": "Held resilient amid broader index weakness driven by geopolitical friction, aided by prospective component cost savings from delisted Chinese DRAM suppliers."
     }
   ],
-  "calendar": []
+  "calendar": [
+    {
+      "date": "2027-01-08",
+      "ticker": "MACRO",
+      "event": "US Employment Situation Report (December Non-Farm Payrolls)",
+      "impact": "High"
+    },
+    {
+      "date": "2027-01-13",
+      "ticker": "MACRO",
+      "event": "US Consumer Price Index (CPI) Inflation Data",
+      "impact": "High"
+    },
+    {
+      "date": "2027-01-21",
+      "ticker": "5106.KL",
+      "event": "Axis REIT Q4 2026 Unaudited Financial Results and Income Distribution",
+      "impact": "Medium"
+    },
+    {
+      "date": "2027-01-27",
+      "ticker": "MACRO",
+      "event": "FOMC Interest Rate Decision",
+      "impact": "High"
+    },
+    {
+      "date": "2027-01-28",
+      "ticker": "AAPL",
+      "event": "Apple Q1 FY2027 Earnings Release",
+      "impact": "High"
+    }
+  ]
 }
