@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-29T13:57:09.447717+00:00",
+  "updatedAt": "2026-12-30T01:39:17.962201+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.157,
-    "weeklyChangePct": -0.36
+    "rate": 4.15,
+    "weeklyChangePct": -0.41
   },
   "stocks": [
     {
@@ -14,12 +14,12 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 141.85,
-      "dailyChangePct": 0.01,
+      "price": 140.11,
+      "dailyChangePct": -1.23,
       "bear": 14.57,
       "base": 26.0,
       "bull": 52.75,
-      "marginOfSafetyPct": -81.7
+      "marginOfSafetyPct": -81.4
     },
     {
       "ticker": "1155.KL",
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 10.32,
-      "dailyChangePct": 1.98,
+      "price": 10.24,
+      "dailyChangePct": -0.78,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 3.9
+      "marginOfSafetyPct": 4.7
     },
     {
       "ticker": "5106.KL",
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.77,
-      "dailyChangePct": -0.56,
+      "price": 1.79,
+      "dailyChangePct": 1.13,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 32.2
+      "marginOfSafetyPct": 30.7
     },
     {
       "ticker": "AAPL",
@@ -59,8 +59,8 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 343.76,
-      "dailyChangePct": -0.55,
+      "price": 343.4,
+      "dailyChangePct": -0.1,
       "bear": 15.74,
       "base": 28.08,
       "bull": 56.97,
@@ -68,59 +68,59 @@
     }
   ],
   "todaysBrief": [
-    "Nvidia faces macro headwinds amid ongoing debate over tightening US chip export controls and recent price weakness, even as Elon Musk noted SpaceX pays standard market rates for its processors.",
-    "Apple trades near $344 amid technical indecision as markets evaluate potential geopolitical retaliation from China and looming semiconductor foundry price hikes.",
-    "Maybank is adopting a measured approach to agentic AI deployment to protect client trust while managing revenue softness following recent earnings misses.",
-    "Axis REIT continues to attract investor attention driven by steady EPS growth and resilient industrial portfolio performance."
+    "Maybank (1155.KL) missed quarterly revenue and earnings estimates, while management signaled a cautious, trust-first stance on rolling out customer-facing agentic AI.",
+    "Axis REIT (5106.KL) continues to see solid operational momentum backed by earnings-per-share expansion in the Malaysian industrial property market.",
+    "Nvidia (NVDA) faces heightened market scrutiny entering 2027 as analysts assess AI monetization durability and downstream revenue challenges at major labs like OpenAI.",
+    "Apple (AAPL) remains exposed to cross-currents in semiconductor geopolitics following renewed political rhetoric concerning Taiwan-based chip manufacturing and TSMC reliance."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Nvidia experienced a pullback amid heightened regulatory scrutiny on chip controls and fund reallocations, despite ongoing robust demand across private enterprise and aerospace clients."
+      "summary": "Nvidia consolidated in quiet year-end trading as investors balanced high long-term AI capex expectations against near-term multiple compression risks highlighted by Wall Street research."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Maybank traded defensively as investors digested weaker-than-expected revenue and earnings results, with downside protected by its high dividend yield."
+      "summary": "Maybank saw mild selling pressure following a weaker-than-anticipated earnings report, though downside was buffered by its defensive dividend profile."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT held firm with a slight upward bias, supported by sustained EPS expansion and stable industrial real estate fundamentals."
+      "summary": "Axis REIT traded steadily with an upward bias, supported by stable distributions and investor appetite for resilient EPS growth."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple consolidated around the $344 level as neutral technical momentum met mounting concerns over supply-chain price hikes and US-China trade friction."
+      "summary": "Apple held stable in thin holiday volume, absorbing broader discussions around hardware supply chain concentration in East Asia."
     }
   ],
   "calendar": [
     {
+      "date": "2027-01-08",
+      "ticker": "MACRO",
+      "event": "U.S. Non-Farm Payrolls (Dec 2026)",
+      "impact": "High"
+    },
+    {
       "date": "2027-01-13",
       "ticker": "MACRO",
-      "event": "US Consumer Price Index (CPI) Report for December 2026",
+      "event": "U.S. Consumer Price Index (CPI)",
       "impact": "High"
     },
     {
       "date": "2027-01-27",
       "ticker": "MACRO",
-      "event": "FOMC Interest Rate Decision and Policy Statement",
+      "event": "FOMC Interest Rate Decision",
       "impact": "High"
     },
     {
       "date": "2027-01-28",
       "ticker": "AAPL",
-      "event": "Q1 FY2027 Earnings Release (tentative)",
+      "event": "Q1 FY2027 Earnings Release (Estimated)",
       "impact": "High"
     },
     {
       "date": "2027-02-18",
-      "ticker": "5106.KL",
-      "event": "Q4 FY2026 Financial Results and Income Distribution Announcement",
+      "ticker": "1155.KL",
+      "event": "Q4 FY2026 Financial Results Announcement",
       "impact": "Medium"
-    },
-    {
-      "date": "2027-02-24",
-      "ticker": "NVDA",
-      "event": "Q4 FY2027 Earnings Call (tentative)",
-      "impact": "High"
     }
   ]
 }
