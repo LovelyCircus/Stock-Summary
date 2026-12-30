@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-30T01:39:17.962201+00:00",
+  "updatedAt": "2026-12-30T13:55:40.444857+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.15,
-    "weeklyChangePct": -0.41
+    "rate": 4.1695,
+    "weeklyChangePct": 0.06
   },
   "stocks": [
     {
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 10.24,
-      "dailyChangePct": -0.78,
+      "price": 10.26,
+      "dailyChangePct": -0.58,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 4.7
+      "marginOfSafetyPct": 4.5
     },
     {
       "ticker": "5106.KL",
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.79,
-      "dailyChangePct": 1.13,
+      "price": 1.82,
+      "dailyChangePct": 2.82,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 30.7
+      "marginOfSafetyPct": 28.6
     },
     {
       "ticker": "AAPL",
@@ -68,59 +68,35 @@
     }
   ],
   "todaysBrief": [
-    "Maybank (1155.KL) missed quarterly revenue and earnings estimates, while management signaled a cautious, trust-first stance on rolling out customer-facing agentic AI.",
-    "Axis REIT (5106.KL) continues to see solid operational momentum backed by earnings-per-share expansion in the Malaysian industrial property market.",
-    "Nvidia (NVDA) faces heightened market scrutiny entering 2027 as analysts assess AI monetization durability and downstream revenue challenges at major labs like OpenAI.",
-    "Apple (AAPL) remains exposed to cross-currents in semiconductor geopolitics following renewed political rhetoric concerning Taiwan-based chip manufacturing and TSMC reliance."
+    "Reports indicate Broadcom, rather than Nvidia (NVDA), is financing Oracle's $15.7 billion AI chip deal, while the AI sector is set for a rebound ahead of Federal Reserve minutes.",
+    "Malayan Banking Berhad (1155.KL) missed earnings expectations on weaker-than-expected revenue, while management detailed cautious customer-facing AI adoption and Singapore growth plans.",
+    "Axis Real Estate Investment Trust (5106.KL) was highlighted in recent coverage for its EPS growth profile.",
+    "Apple (AAPL) is trading near $341 per share as Wall Street tech and AI shares recover ahead of the Fed minutes release."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Nvidia consolidated in quiet year-end trading as investors balanced high long-term AI capex expectations against near-term multiple compression risks highlighted by Wall Street research."
+      "summary": "Recent sentiment centered on competitive AI financing headlines involving Broadcom and Oracle alongside a broader sector rebound ahead of Fed minutes; exact weekly price return data was not provided."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Maybank saw mild selling pressure following a weaker-than-anticipated earnings report, though downside was buffered by its defensive dividend profile."
+      "summary": "Maybank reported an earnings miss with weaker-than-expected revenue, alongside updates on Singapore cross-border growth, ESG alignment, and cautious AI rollout; exact weekly price return data was not provided."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT traded steadily with an upward bias, supported by stable distributions and investor appetite for resilient EPS growth."
+      "summary": "Axis REIT saw constructive commentary focused on its EPS growth fundamentals; exact weekly price return data was not provided."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple held stable in thin holiday volume, absorbing broader discussions around hardware supply chain concentration in East Asia."
+      "summary": "Apple traded around $341 per share as broader AI and tech equities stabilized ahead of the Fed minutes; exact weekly price return data was not provided."
     }
   ],
   "calendar": [
     {
-      "date": "2027-01-08",
+      "date": "2026-12-30",
       "ticker": "MACRO",
-      "event": "U.S. Non-Farm Payrolls (Dec 2026)",
+      "event": "Federal Reserve FOMC Minutes release (no upcoming company earnings, ex-dividend, or CPI dates provided in source data)",
       "impact": "High"
-    },
-    {
-      "date": "2027-01-13",
-      "ticker": "MACRO",
-      "event": "U.S. Consumer Price Index (CPI)",
-      "impact": "High"
-    },
-    {
-      "date": "2027-01-27",
-      "ticker": "MACRO",
-      "event": "FOMC Interest Rate Decision",
-      "impact": "High"
-    },
-    {
-      "date": "2027-01-28",
-      "ticker": "AAPL",
-      "event": "Q1 FY2027 Earnings Release (Estimated)",
-      "impact": "High"
-    },
-    {
-      "date": "2027-02-18",
-      "ticker": "1155.KL",
-      "event": "Q4 FY2026 Financial Results Announcement",
-      "impact": "Medium"
     }
   ]
 }
