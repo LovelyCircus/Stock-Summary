@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-30T13:55:40.444857+00:00",
+  "updatedAt": "2026-12-31T01:35:36.514287+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.1695,
-    "weeklyChangePct": 0.06
+    "rate": 4.164,
+    "weeklyChangePct": 0.19
   },
   "stocks": [
     {
@@ -14,12 +14,12 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 140.11,
-      "dailyChangePct": -1.23,
+      "price": 136.67,
+      "dailyChangePct": -2.46,
       "bear": 14.57,
       "base": 26.0,
       "bull": 52.75,
-      "marginOfSafetyPct": -81.4
+      "marginOfSafetyPct": -81.0
     },
     {
       "ticker": "1155.KL",
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 10.26,
-      "dailyChangePct": -0.58,
+      "price": 10.24,
+      "dailyChangePct": -0.19,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 4.5
+      "marginOfSafetyPct": 4.7
     },
     {
       "ticker": "5106.KL",
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.82,
-      "dailyChangePct": 2.82,
+      "price": 1.81,
+      "dailyChangePct": -0.55,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 28.6
+      "marginOfSafetyPct": 29.3
     },
     {
       "ticker": "AAPL",
@@ -59,43 +59,67 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 343.4,
-      "dailyChangePct": -0.1,
+      "price": 339.98,
+      "dailyChangePct": -1.0,
       "bear": 15.74,
       "base": 28.08,
       "bull": 56.97,
-      "marginOfSafetyPct": -91.8
+      "marginOfSafetyPct": -91.7
     }
   ],
   "todaysBrief": [
-    "Reports indicate Broadcom, rather than Nvidia (NVDA), is financing Oracle's $15.7 billion AI chip deal, while the AI sector is set for a rebound ahead of Federal Reserve minutes.",
-    "Malayan Banking Berhad (1155.KL) missed earnings expectations on weaker-than-expected revenue, while management detailed cautious customer-facing AI adoption and Singapore growth plans.",
-    "Axis Real Estate Investment Trust (5106.KL) was highlighted in recent coverage for its EPS growth profile.",
-    "Apple (AAPL) is trading near $341 per share as Wall Street tech and AI shares recover ahead of the Fed minutes release."
+    "Broadcom is reportedly financing Oracle's $15.7 billion purchase of OpenAI-designed chips, though market experts maintain that emerging custom silicon poses limited immediate threat to Nvidia's AI dominance.",
+    "Apple faces margin headwinds as surging memory component costs pressure hardware profitability alongside broader market concerns over consumer AI monetization.",
+    "Malayan Banking Berhad (Maybank) missed consensus earnings and revenue expectations, while management reaffirmed a measured approach to customer-facing agentic AI deployment.",
+    "Axis Real Estate Investment Trust demonstrates steady EPS growth and operational resilience, reinforcing its dividend investment profile heading into the new year."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Recent sentiment centered on competitive AI financing headlines involving Broadcom and Oracle alongside a broader sector rebound ahead of Fed minutes; exact weekly price return data was not provided."
+      "summary": "Nvidia experienced slight year-end consolidation amid broader tech index declines and reports of Broadcom financing competing OpenAI infrastructure."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Maybank reported an earnings miss with weaker-than-expected revenue, alongside updates on Singapore cross-border growth, ESG alignment, and cautious AI rollout; exact weekly price return data was not provided."
+      "summary": "Maybank traded lower following softer-than-expected quarterly revenue and earnings, offset partially by steady dividend yield support."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT saw constructive commentary focused on its EPS growth fundamentals; exact weekly price return data was not provided."
+      "summary": "Axis REIT held firm with defensive gains, underpinned by sustained EPS expansion across its industrial and logistics portfolio."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple traded around $341 per share as broader AI and tech equities stabilized ahead of the Fed minutes; exact weekly price return data was not provided."
+      "summary": "Apple retreated alongside the Nasdaq as rising component input costs and lingering macroeconomic inflation weighed on mega-cap tech momentum."
     }
   ],
   "calendar": [
     {
-      "date": "2026-12-30",
+      "date": "2027-01-08",
       "ticker": "MACRO",
-      "event": "Federal Reserve FOMC Minutes release (no upcoming company earnings, ex-dividend, or CPI dates provided in source data)",
+      "event": "US Non-Farm Payrolls and Unemployment Rate Report",
+      "impact": "High"
+    },
+    {
+      "date": "2027-01-13",
+      "ticker": "MACRO",
+      "event": "US Consumer Price Index (CPI) Inflation Data",
+      "impact": "High"
+    },
+    {
+      "date": "2027-01-21",
+      "ticker": "5106.KL",
+      "event": "Axis REIT Q4 2026 Financial Results & Income Distribution Announcement",
+      "impact": "Medium"
+    },
+    {
+      "date": "2027-01-27",
+      "ticker": "MACRO",
+      "event": "Federal Reserve FOMC Interest Rate Decision",
+      "impact": "High"
+    },
+    {
+      "date": "2027-01-28",
+      "ticker": "AAPL",
+      "event": "Apple Inc. Q1 FY2027 Earnings Release",
       "impact": "High"
     }
   ]
