@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-31T01:35:36.514287+00:00",
+  "updatedAt": "2026-12-31T13:57:16.304788+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.164,
-    "weeklyChangePct": 0.19
+    "rate": 4.177,
+    "weeklyChangePct": 0.51
   },
   "stocks": [
     {
@@ -29,12 +29,12 @@
       "type": "holding",
       "model": "PB_ROE",
       "currency": "MYR",
-      "price": 10.24,
-      "dailyChangePct": -0.19,
+      "price": 10.46,
+      "dailyChangePct": 1.95,
       "bear": 8.04,
       "base": 10.72,
       "bull": 13.93,
-      "marginOfSafetyPct": 4.7
+      "marginOfSafetyPct": 2.5
     },
     {
       "ticker": "5106.KL",
@@ -44,12 +44,12 @@
       "type": "watchlist",
       "model": "DDM",
       "currency": "MYR",
-      "price": 1.81,
-      "dailyChangePct": -0.55,
+      "price": 1.79,
+      "dailyChangePct": -1.65,
       "bear": 1.31,
       "base": 2.34,
       "bull": 4.75,
-      "marginOfSafetyPct": 29.3
+      "marginOfSafetyPct": 30.7
     },
     {
       "ticker": "AAPL",
@@ -68,59 +68,59 @@
     }
   ],
   "todaysBrief": [
-    "Broadcom is reportedly financing Oracle's $15.7 billion purchase of OpenAI-designed chips, though market experts maintain that emerging custom silicon poses limited immediate threat to Nvidia's AI dominance.",
-    "Apple faces margin headwinds as surging memory component costs pressure hardware profitability alongside broader market concerns over consumer AI monetization.",
-    "Malayan Banking Berhad (Maybank) missed consensus earnings and revenue expectations, while management reaffirmed a measured approach to customer-facing agentic AI deployment.",
-    "Axis Real Estate Investment Trust demonstrates steady EPS growth and operational resilience, reinforcing its dividend investment profile heading into the new year."
+    "Apple faces impending margin pressure after reportedly agreeing to a 30% price hike for Samsung memory chips, coinciding with Apple's inventory surging to a record $14.5 billion.",
+    "Nvidia concluded 2026 having ceded its top market valuation crown amid a broader growth-stock drawdown, though analysts downplayed immediate threats from OpenAI's proprietary Jalapeno chip initiative.",
+    "Malayan Banking Berhad missed quarterly earnings expectations with weaker-than-anticipated top-line revenue, while tech leadership reaffirmed a conservative stance on deploying customer-facing agentic AI.",
+    "Axis REIT presents an attractive defensive play heading into 2027 backed by steady EPS growth and industrial asset resilience."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Nvidia experienced slight year-end consolidation amid broader tech index declines and reports of Broadcom financing competing OpenAI infrastructure."
+      "summary": "Nvidia experienced year-end tax-loss and rotation pressures, ending 2026 off its highs despite industry confidence that custom hyperscaler chips won't immediately displace its hardware dominance."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Maybank traded lower following softer-than-expected quarterly revenue and earnings, offset partially by steady dividend yield support."
+      "summary": "Shares absorbed pressure from weaker-than-expected revenue and net income results, though high dividend yields continue to support the share price base."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT held firm with defensive gains, underpinned by sustained EPS expansion across its industrial and logistics portfolio."
+      "summary": "Axis REIT traded with low volatility and positive bias as investors favored its consistent EPS performance and resilient industrial leasing base."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple retreated alongside the Nasdaq as rising component input costs and lingering macroeconomic inflation weighed on mega-cap tech momentum."
+      "summary": "Apple shares traded cautiously as reports of a 30% hike in Samsung memory component costs and record-high inventory levels raised gross margin questions."
     }
   ],
   "calendar": [
     {
-      "date": "2027-01-08",
-      "ticker": "MACRO",
-      "event": "US Non-Farm Payrolls and Unemployment Rate Report",
-      "impact": "High"
-    },
-    {
       "date": "2027-01-13",
       "ticker": "MACRO",
-      "event": "US Consumer Price Index (CPI) Inflation Data",
+      "event": "US Consumer Price Index (CPI) release for December 2026",
       "impact": "High"
-    },
-    {
-      "date": "2027-01-21",
-      "ticker": "5106.KL",
-      "event": "Axis REIT Q4 2026 Financial Results & Income Distribution Announcement",
-      "impact": "Medium"
     },
     {
       "date": "2027-01-27",
       "ticker": "MACRO",
-      "event": "Federal Reserve FOMC Interest Rate Decision",
+      "event": "FOMC Interest Rate Decision and Press Conference",
       "impact": "High"
     },
     {
       "date": "2027-01-28",
       "ticker": "AAPL",
-      "event": "Apple Inc. Q1 FY2027 Earnings Release",
+      "event": "Q1 FY2027 Earnings Release (tentative)",
       "impact": "High"
+    },
+    {
+      "date": "2027-02-18",
+      "ticker": "NVDA",
+      "event": "Q4 FY2027 Earnings Release (tentative)",
+      "impact": "High"
+    },
+    {
+      "date": "2027-02-25",
+      "ticker": "1155.KL",
+      "event": "Q4 2026 Financial Results and Final Dividend Announcement",
+      "impact": "Medium"
     }
   ]
 }
