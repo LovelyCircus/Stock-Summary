@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-31T13:57:16.304788+00:00",
+  "updatedAt": "2027-01-01T01:47:24.218508+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.177,
-    "weeklyChangePct": 0.51
+    "rate": 4.1692,
+    "weeklyChangePct": 0.32
   },
   "stocks": [
     {
@@ -14,12 +14,12 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 136.67,
-      "dailyChangePct": -2.46,
+      "price": 134.85,
+      "dailyChangePct": -1.33,
       "bear": 14.57,
       "base": 26.0,
       "bull": 52.75,
-      "marginOfSafetyPct": -81.0
+      "marginOfSafetyPct": -80.7
     },
     {
       "ticker": "1155.KL",
@@ -59,8 +59,8 @@
       "type": "holding",
       "model": "DDM",
       "currency": "USD",
-      "price": 339.98,
-      "dailyChangePct": -1.0,
+      "price": 337.33,
+      "dailyChangePct": -0.78,
       "bear": 15.74,
       "base": 28.08,
       "bull": 56.97,
@@ -68,59 +68,65 @@
     }
   ],
   "todaysBrief": [
-    "Apple faces impending margin pressure after reportedly agreeing to a 30% price hike for Samsung memory chips, coinciding with Apple's inventory surging to a record $14.5 billion.",
-    "Nvidia concluded 2026 having ceded its top market valuation crown amid a broader growth-stock drawdown, though analysts downplayed immediate threats from OpenAI's proprietary Jalapeno chip initiative.",
-    "Malayan Banking Berhad missed quarterly earnings expectations with weaker-than-anticipated top-line revenue, while tech leadership reaffirmed a conservative stance on deploying customer-facing agentic AI.",
-    "Axis REIT presents an attractive defensive play heading into 2027 backed by steady EPS growth and industrial asset resilience."
+    "Nvidia enters 2027 positioned for a potential historical rebound after losing its market-cap crown during a turbulent 2026 for growth equities.",
+    "Apple faces heightened expectations to demonstrate tangible AI product execution in 2027 amid concerns over a record $14.5 billion inventory balance.",
+    "Maybank is maintaining a cautious, trust-first strategy regarding customer-facing agentic AI following weaker-than-expected top- and bottom-line earnings results.",
+    "Axis REIT presents an attractive defensive posture heading into the new year, backed by resilient EPS growth and stable fundamentals."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Nvidia experienced year-end tax-loss and rotation pressures, ending 2026 off its highs despite industry confidence that custom hyperscaler chips won't immediately displace its hardware dominance."
+      "summary": "Pressured alongside broad-market tech volatility to close out 2026, though analysts point to historical rebound patterns following previous market-cap dethronings."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Shares absorbed pressure from weaker-than-expected revenue and net income results, though high dividend yields continue to support the share price base."
+      "summary": "Traded cautiously following a miss on top-line revenue and net earnings, while management highlighted conservative AI deployment and cross-border growth initiatives."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Axis REIT traded with low volatility and positive bias as investors favored its consistent EPS performance and resilient industrial leasing base."
+      "summary": "Remained stable as ongoing EPS growth supported defensive institutional interest in prime industrial and logistics real estate."
     },
     {
       "ticker": "AAPL",
-      "summary": "Apple shares traded cautiously as reports of a 30% hike in Samsung memory component costs and record-high inventory levels raised gross margin questions."
+      "summary": "Faced scrutiny over a record-high $14.5 billion inventory level alongside investor debate on the company's generative AI roadmap for 2027."
     }
   ],
   "calendar": [
     {
       "date": "2027-01-13",
       "ticker": "MACRO",
-      "event": "US Consumer Price Index (CPI) release for December 2026",
+      "event": "U.S. Consumer Price Index (CPI) Report",
       "impact": "High"
+    },
+    {
+      "date": "2027-01-21",
+      "ticker": "5106.KL",
+      "event": "Q4 FY2026 Earnings and Distribution Announcement",
+      "impact": "Medium"
     },
     {
       "date": "2027-01-27",
       "ticker": "MACRO",
-      "event": "FOMC Interest Rate Decision and Press Conference",
+      "event": "Federal Reserve FOMC Rate Decision",
       "impact": "High"
     },
     {
       "date": "2027-01-28",
       "ticker": "AAPL",
-      "event": "Q1 FY2027 Earnings Release (tentative)",
+      "event": "Q1 FY2027 Earnings Release",
       "impact": "High"
     },
     {
-      "date": "2027-02-18",
+      "date": "2027-02-24",
       "ticker": "NVDA",
-      "event": "Q4 FY2027 Earnings Release (tentative)",
+      "event": "Q4 FY2027 Earnings Release",
       "impact": "High"
     },
     {
-      "date": "2027-02-25",
+      "date": "2027-02-26",
       "ticker": "1155.KL",
-      "event": "Q4 2026 Financial Results and Final Dividend Announcement",
-      "impact": "Medium"
+      "event": "Q4 FY2026 Financial Results and Dividend Declaration",
+      "impact": "High"
     }
   ]
 }
