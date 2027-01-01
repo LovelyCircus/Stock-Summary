@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2027-01-01T01:47:24.218508+00:00",
+  "updatedAt": "2027-01-01T13:55:09.863276+00:00",
   "fx": {
     "pair": "USD/MYR",
-    "rate": 4.1692,
-    "weeklyChangePct": 0.32
+    "rate": 4.177,
+    "weeklyChangePct": 0.51
   },
   "stocks": [
     {
@@ -68,64 +68,58 @@
     }
   ],
   "todaysBrief": [
-    "Nvidia enters 2027 positioned for a potential historical rebound after losing its market-cap crown during a turbulent 2026 for growth equities.",
-    "Apple faces heightened expectations to demonstrate tangible AI product execution in 2027 amid concerns over a record $14.5 billion inventory balance.",
-    "Maybank is maintaining a cautious, trust-first strategy regarding customer-facing agentic AI following weaker-than-expected top- and bottom-line earnings results.",
-    "Axis REIT presents an attractive defensive posture heading into the new year, backed by resilient EPS growth and stable fundamentals."
+    "Nvidia's near-term recovery hinges on restoring investor trust and fundamental execution rather than macro interest rate relief.",
+    "Maybank (1155.KL) missed recent earnings and revenue expectations, while leadership announced a cautious approach toward rolling out customer-facing agentic AI.",
+    "Axis REIT (5106.KL) gained positive traction amid demonstrated EPS growth and steady operational fundamentals in the industrial property space.",
+    "Apple (AAPL) faces technical headwinds and portfolio rebalancing questions as broader market concerns grow over heavy megacap index concentration."
   ],
   "lastWeekRecap": [
     {
       "ticker": "NVDA",
-      "summary": "Pressured alongside broad-market tech volatility to close out 2026, though analysts point to historical rebound patterns following previous market-cap dethronings."
+      "summary": "NVDA experienced consolidation as market debate shifted from macro interest rate expectations toward valuation sustainability and growth durability."
     },
     {
       "ticker": "1155.KL",
-      "summary": "Traded cautiously following a miss on top-line revenue and net earnings, while management highlighted conservative AI deployment and cross-border growth initiatives."
+      "summary": "Maybank traded under pressure following weaker-than-anticipated earnings and revenue figures, despite positive strategic updates from its regional banking divisions."
     },
     {
       "ticker": "5106.KL",
-      "summary": "Remained stable as ongoing EPS growth supported defensive institutional interest in prime industrial and logistics real estate."
+      "summary": "Axis REIT held firm with defensive support driven by positive investor reception to its latest EPS growth metrics."
     },
     {
       "ticker": "AAPL",
-      "summary": "Faced scrutiny over a record-high $14.5 billion inventory level alongside investor debate on the company's generative AI roadmap for 2027."
+      "summary": "Apple saw muted performance as technical momentum indicators and profit-taking pressures weighed on megacap tech into the year-end transition."
     }
   ],
   "calendar": [
     {
-      "date": "2027-01-13",
+      "date": "2027-01-08",
       "ticker": "MACRO",
-      "event": "U.S. Consumer Price Index (CPI) Report",
+      "event": "US Non-Farm Payrolls & Unemployment Report",
       "impact": "High"
     },
     {
-      "date": "2027-01-21",
-      "ticker": "5106.KL",
-      "event": "Q4 FY2026 Earnings and Distribution Announcement",
-      "impact": "Medium"
+      "date": "2027-01-13",
+      "ticker": "MACRO",
+      "event": "US Consumer Price Index (CPI) Release",
+      "impact": "High"
     },
     {
       "date": "2027-01-27",
       "ticker": "MACRO",
-      "event": "Federal Reserve FOMC Rate Decision",
+      "event": "FOMC Interest Rate Decision",
       "impact": "High"
     },
     {
       "date": "2027-01-28",
       "ticker": "AAPL",
-      "event": "Q1 FY2027 Earnings Release",
+      "event": "Q1 FY2027 Earnings Release (Tentative)",
       "impact": "High"
     },
     {
       "date": "2027-02-24",
       "ticker": "NVDA",
-      "event": "Q4 FY2027 Earnings Release",
-      "impact": "High"
-    },
-    {
-      "date": "2027-02-26",
-      "ticker": "1155.KL",
-      "event": "Q4 FY2026 Financial Results and Dividend Declaration",
+      "event": "Q4 FY2027 Earnings Release (Tentative)",
       "impact": "High"
     }
   ]
